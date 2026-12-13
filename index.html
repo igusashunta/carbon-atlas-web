@@ -333,8 +333,10 @@ function receive(v){
  if(enteringReview)pick=v.drafts[room.seat].id;
  room.view=v;room.online=true;room.notice='';room.loading=false;
  if(room.pending&&(room.pending.turn!==state.t||room.pending.phase!==phase()||state.ended||advanced&&room.pending.turn<=n))room.pending=null;
+ // Only restore our own sealed card after checking the replayed turn and phase.
+ if(room.pending&&validMove(room.pending.move,me()))pick=room.pending.move.id;
  persistRoom();draw();
- if(advanced&&v.started&&!v.drafts){showResult()}else if(enteringReview){dlg.close();focusReview()}else if(v.started&&!oldStarted){dlg.close();if(state.t===1&&!v.drafts)showBriefing()}else if(el('networkMenu')&&dlg.open){networkMenu()}
+ if(advanced&&v.started&&!v.drafts&&!room.pending){showResult()}else if(enteringReview){dlg.close();focusReview()}else if(v.started&&!oldStarted){dlg.close();if(state.t===1&&!v.drafts&&!room.pending)showBriefing()}else if(el('networkMenu')&&dlg.open){networkMenu()}
  if(!room.host&&v.started&&!state.ended&&room.pending){const p=room.pending;if(v.reveal)send(room.link,{type:'reveal',phase:p.phase,turn:p.turn,move:p.move,salt:p.salt});else if(!v.ready[room.seat])send(room.link,{type:'commit',phase:p.phase,turn:p.turn,hash:p.hash})}
 }
 function moveOf(c,id){return {id}}
@@ -431,7 +433,7 @@ function renderTurn(){
  el('phases').innerHTML=steps.map((name,i)=>'<span class="'+(i===(review&&room.pending?2:step)?'current':'')+'">'+String(i+1).padStart(2,'0')+'　'+name+'</span>').join('');
  const availableIds=Object.keys(deck).filter(id=>available(c,id));
  el('policyHand').hidden=review;el('wallet').hidden=review;el('history').hidden=review;
- el('instruction').textContent=state.ended?state.outcome:review?'各国の仮案が公開されました。排出量を見て相談し、維持か変更を1回だけ確定してください。':room.pending?'仮案を提出しました。他国の提出を待っています。':'資金 '+c.cash+' で実施可能な政策は '+availableIds.length+' 枚。今ターンの仮案を1枚選んでください。';
+ el('instruction').textContent=state.ended?state.outcome:room.pending?(review?'最終案を確定しました。他国の確定を待っています。':'仮案を提出しました。他国の提出を待っています。'):review?'各国の仮案が公開されました。排出量を見て相談し、維持か変更を1回だけ確定してください。':'資金 '+c.cash+' で実施可能な政策は '+availableIds.length+' 枚。今ターンの仮案を1枚選んでください。';
  const next=countryCards(c.i).filter(id=>!available(c,id)&&(!deck[id].cap||count(c,id)<deck[id].cap)).sort((a,b)=>{
  const distance=id=>Math.max(0,price(c,id)-c.cash);
  return distance(a)-distance(b)}).slice(0,3);
