@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143e36"><title>Carbon Atlas ｜ 気候と貿易のボードゲーム・3フェーズ版</title><style>*{box-sizing:border-box}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143e36"><title>Carbon Atlas ｜ 気候と貿易のボードゲーム・災害協議版</title><style>*{box-sizing:border-box}
 :root{--ink:#183b36;--green:#16493c;--mint:#dfede2;--paper:#fffaf0;--gold:#f7cd77;--line:#ded9c7;--muted:#526962;--red:#ad4029}
 body{color:var(--ink);font:14px/1.55 'Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif;margin:0;background-color:#f2ecd9;background-image:repeating-linear-gradient(3deg,#795b3106 0px,transparent 2px,transparent 5px)}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:0;font-weight:700;padding:0;transition:background .15s,transform .15s,border-color .15s}button:disabled{opacity:.54;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e3a82d;outline-offset:1px}
@@ -41,24 +41,35 @@ body{font-size:16px}nav button,.eyebrow,.next,.label,.call,.forecast,.row,.propo
 .bundle{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:8px;align-items:center;margin:12px 0;text-align:center}.bundle label,.bundle input{min-width:0;width:100%}.bundle input,#other{padding:7px;border-radius:7px;border:1px solid #babfae;background:white}.bundle input{text-align:center;font-size:18px}#other{margin-left:15px}#swapForm{margin-top:14px}.redAlert{background:#ffebe6;color:#972713;border:2px solid #bd4838;padding:12px 14px;border-radius:10px;margin:10px 0}.redAlert b{font-size:18px}.risk{font-weight:bold;background:#ffe4a6;padding:5px;text-align:center;font-size:14px}.risk.hot{background:#992e20;color:#fff}.exchange{flex-wrap:wrap;gap:5px}.capacity{flex-wrap:wrap;gap:7px 13px}.clock{white-space:nowrap}.rival>div:first-child{flex-wrap:wrap}
 @media(max-width:1050px){.asset small{font-size:11px}.asset>span{font-size:14px}.ledger{padding-inline:4px}.asset strong{font-size:23px}}
 @media(max-width:600px){.ledger{grid-template-columns:repeat(2,1fr)}.asset:nth-child(3){border:0}.asset svg{height:43px}.rival .asset svg{width:26px;height:26px}.rival .asset>b,.rival .asset>span{font-size:12px}.rival .asset strong{font-size:17px}.risk{font-size:12px}.bundle{font-size:13px}.rival .asset>div{gap:0}.clock{font-size:13px}.capacity{font-size:12px}.rival>div:first-child small{display:none}}
+
+.ledger{grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:6px}.asset.em svg{max-height:46px}.asset.em>span{color:#37454c}.asset.em{background:#f1f1e9;border-radius:0 8px 8px 0}.rival .asset.em{grid-column:1/-1;flex-direction:row;gap:10px;justify-content:center;border:0;border-radius:7px;padding:6px 2px}.rival .asset.em>div{width:auto}.asset small{font-size:12px;white-space:nowrap}
+.scrollTable{overflow:auto;margin:9px 0}.flows{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}.flows td,.flows th{padding:7px 5px;border-bottom:1px solid #dfdaca;text-align:center}.flows th:first-child{text-align:left}.flows td{min-width:42px}.flows thead{background:#e4ebdf}.flows tfoot{background:#1a4d41;color:white;font-weight:bold}
+.crisis,.voteBox,.options,#summitForm{border-radius:12px;padding:14px;margin:12px 0;background:#ecefde}.crisis{background:#fbe7c8;border-left:4px solid #c27c31}.crisis p,.voteBox p,.options p{margin:6px 0}.options p{font-size:15px}.options b{color:#11624d}.voteBox{background:#e2f2eb}.voters{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.voters span{border-radius:6px;font-size:14px;background:#fffaf0;padding:4px 7px}.voters .yes{background:#16604d;color:white}
+#summitForm{background:#f5f0e5}#summitForm label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:bold;margin:5px 0}#summitForm select,#summitForm input{border:1px solid #a5b2a7;border-radius:7px;background:white;color:#173e35;padding:6px 9px;font-size:16px}#summitForm input{width:80px}#summitForm select{width:auto}#policyEffect,#councilTotal{font-size:14px}#submitTerms,#phaseRead{margin-top:12px}.crisis+p{font-size:15px}#plan details summary{cursor:pointer}#phaseRead{width:100%}#roomTimer{margin-bottom:8px}
+@media(max-width:1160px){.asset small{font-size:11px}.asset strong{font-size:24px}.asset svg{max-height:48px}}
+@media(max-width:640px){.ledger{grid-template-columns:1fr 1fr}.asset.em{grid-column:1/-1;flex-direction:row;border:0;gap:9px;justify-content:center;border-radius:8px}.asset.em>div{width:auto}.asset.em svg{width:36px}.asset small{font-size:12px}.rival .asset.em{gap:4px}.rival .asset.em svg{display:none}.rival .asset.em>b{font-size:11px}.flows{font-size:13px}.flows th,.flows td{padding:6px 2px;min-width:31px}.flows th:first-child{min-width:69px}.asset.em strong{font-size:20px}#roomTimer{font-size:14px}}
+
+dialog:has(#introTag):has(#play)>#close{display:block;margin-top:7px}
+.inspect{margin-left:auto;font-size:14px;color:#23664f;border-bottom:1px solid #a4bda9}.boardhead{padding-bottom:7px}.asset.em svg{width:44%;height:38px}.em>div strong{font-size:clamp(20px,2.1vw,31px)}.rival .asset.em strong{font-size:19px}.rival .asset.em svg{width:32px;height:25px}.rival .asset.em>div{min-width:35px}
+@media(max-width:640px){.boardhead{flex-wrap:wrap}.inspect{font-size:12px}.rival .asset.em strong{font-size:15px}.rival .asset.em>div{min-width:0}.asset.em svg{width:35px;height:26px}}
 </style></head>
 <body><header><nav><span class="logo"><svg viewBox="0 0 40 40" width="35" fill="none" stroke="#f9d389" stroke-width="1.7"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="8" ry="17" transform="rotate(25 20 20)"/><path d="M5 14l30 12M14 4q7 11 23 11M3 24q13-2 22 12"/></svg>Carbon Atlas</span><small id="roomstatus" hidden></small><button id="new">新しく遊ぶ</button><button id="history">履歴</button><button id="help">遊び方</button><button id="multi">通信対戦</button></nav></header>
 <section id="mission"></section><main><section class="game"><div class="left"><div id="home"></div><section class="paper" id="trading" hidden></section></div><section id="action" class="paper">
-<div id="plan"></div><div id="discussion" hidden><div id="summary"></div><div id="editPolicy"><label class="label" for="alternative">自国の最終案</label><select id="alternative"></select><div id="inputs"></div></div><form id="talkform"><div id="messages" role="log"></div><div class="send"><input id="message" maxlength="160" placeholder="共同省エネに参加しませんか？" aria-label="他国へのメッセージ"><button class="outline">送信</button></div></form></div>
+<div id="plan"></div><div id="discussion" hidden><div id="summary"></div><div id="editPolicy"><label class="label" for="alternative">自国の最終案</label><select id="alternative"></select><div id="inputs"></div></div></div>
 <div id="foot"><div id="selection"></div><button id="commit" class="primary"></button></div></section></section>
 <section id="rivals"></section></main>
 <aside id="guide" role="dialog" hidden></aside><dialog id="dialog"><div id="dialogbody"></div><button id="close" class="outline">閉じる</button></dialog>
 <script>'use strict';
-const MAX_TURN=10,PLAN=80,TRADE=80,REVIEW=40,SAVE='atlas-map-solo-4',rnd=n=>Math.floor(Math.random()*n);
+const MAX_TURN=10,PLAN=80,TRADE=80,REVIEW=40,SAVE='atlas-map-solo-5',rnd=n=>Math.floor(Math.random()*n);
 function shuffle(list){let a=list.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const seats=[0,1,2,3,4],eventDeck=['高潮','熱波','豪雨'];
 const nations=[
  // 建設上限には最初からある施設を含む。街と防災は別枠。
- {name:'日本',flag:'🇯🇵',cash:8,fuel:2,goal:65,limit:36,max:[3,2],old:'coal',base:'mill',smoke:4,process:2,clean:'wind',plant:'洋上風力',fee:11,biz:'car',industry:'自動車工場',cost:8,sales:4,co2:2,advanced:'半導体工場',tech:'chip',hint:'食料は輸入頼み。燃料が尽きる前に洋上風力へ。自動車工場は排出枠にも注意。'},
- {name:'ノルウェー',flag:'🇳🇴',cash:8,fuel:8,goal:87,limit:13,max:[2,3],old:'gas',base:'fish',smoke:2,process:1,clean:'hydro',plant:'水力発電',fee:8,biz:'ship',industry:'電動フェリー',cost:8,sales:3,co2:0,advanced:'洋上風力の輸出港',tech:'wind',hint:'漁業と燃料の輸出で水力への転換費を確保。電動フェリーなら排出を増やさず稼げます。'},
- {name:'サウジアラビア',flag:'🇸🇦',cash:7,fuel:16,goal:111,limit:41,max:[3,2],old:'gas',base:'oil',smoke:3,process:2,clean:'sun',plant:'太陽熱発電',fee:9,biz:'oil',industry:'油田開発',cost:7,sales:4,co2:3,advanced:'水素の輸出港',tech:'ship',hint:'食料を輸入し、燃料を輸出。油田開発は一度だけ。高排出には関税のリスクがあります。'},
- {name:'バングラデシュ',flag:'🇧🇩',cash:5,fuel:2,goal:60,limit:58,max:[4,2],old:'gas',base:'farm',smoke:3,process:1,clean:'solar',plant:'村の太陽光',fee:8,biz:'farm',industry:'農業組合',cost:5,sales:3,co2:1,advanced:'食品加工工場',tech:'mill',hint:'食料輸出で資金を集め、食品加工へ。余った排出枠も売れます。'},
- {name:'ツバル',flag:'🇹🇻',cash:9,fuel:2,goal:16,limit:46,max:[2,2],old:'diesel',base:'ship',smoke:1,process:0,clean:'solar',plant:'屋根の太陽光',fee:6,biz:'fish',industry:'近海養殖場',cost:5,sales:1,co2:0,advanced:'島間フェリー',tech:'ship',hint:'防潮堤と太陽光を急ぎ、漁業と貿易で島を守ろう。排出枠の売却も防災資金に。'}
+ {name:'日本',flag:'🇯🇵',cash:8,fuel:2,goal:65,limit:36,max:[4,3],old:'coal',base:'mill',smoke:4,process:2,clean:'wind',plant:'洋上風力',fee:11,biz:'car',industry:'自動車工場',cost:8,sales:4,co2:2,advanced:'半導体工場',tech:'chip',hint:'食料は国内増産か輸入で確保。燃料が尽きる前に洋上風力へ。自動車工場は排出枠にも注意。'},
+ {name:'ノルウェー',flag:'🇳🇴',cash:8,fuel:8,goal:87,limit:13,max:[3,4],old:'gas',base:'fish',smoke:2,process:1,clean:'hydro',plant:'水力発電',fee:8,biz:'ship',industry:'電動フェリー',cost:8,sales:3,co2:0,advanced:'洋上風力の輸出港',tech:'wind',hint:'漁業と燃料の輸出で水力への転換費を確保。電動フェリーなら排出を増やさず稼げます。'},
+ {name:'サウジアラビア',flag:'🇸🇦',cash:7,fuel:16,goal:111,limit:41,max:[4,3],old:'gas',base:'oil',smoke:3,process:2,clean:'sun',plant:'太陽熱発電',fee:9,biz:'oil',industry:'油田開発',cost:7,sales:4,co2:3,advanced:'水素の輸出港',tech:'ship',hint:'食料を輸入し、燃料を輸出。油田開発は一度だけ。油田のメタン回収で排出を抑えよう。'},
+ {name:'バングラデシュ',flag:'🇧🇩',cash:5,fuel:2,goal:60,limit:58,max:[5,3],old:'gas',base:'farm',smoke:3,process:1,clean:'solar',plant:'村の太陽光',fee:8,biz:'farm',industry:'農業組合',cost:5,sales:3,co2:1,advanced:'食品加工工場',tech:'mill',hint:'食料輸出で資金を集め、食品加工へ。余った排出枠も売れます。'},
+ {name:'ツバル',flag:'🇹🇻',cash:9,fuel:2,goal:16,limit:46,max:[3,3],old:'diesel',base:'ship',smoke:1,process:0,clean:'solar',plant:'屋根の太陽光',fee:6,biz:'fish',industry:'近海養殖場',cost:5,sales:1,co2:0,advanced:'島間フェリー',tech:'ship',hint:'防潮堤と太陽光を急ぎ、漁業と貿易で島を守ろう。排出枠の売却も防災資金に。'}
 ];
 const shortNames=['日本','ノルウェー','サウジ','バングラデシュ','ツバル'];
 const deck={},hands=[];
@@ -82,7 +93,7 @@ nations.forEach((n,i)=>{
  add(i,'plus',n.advanced,n.tech,i===4?7:14,'毎年の収入＋'+hi+'、排出＋'+pollution+'。1施設まで。','biz',hi,pollution);
  add(i,'extra',['山間の太陽光','浮体式洋上風力','砂漠の太陽光','集落の風力','離島の風力'][i],['solar','wind','solar','wind','wind'][i],i===4?6:10,'売電で毎年の収入＋'+green+'。街の発電所はそのまま。','power',green,0);
  add(i,'guard',['河川堤防','港の防潮壁','街の冷却設備','灌漑設備','沿岸の防潮堤'][i],'shield',i===4?3:5,'復旧費を半減し、翌年の操業停止を防ぐ。','guard');
- if([1,3,4].includes(i))add(i,'grow',['','養殖いけすの増設','','水田の灌漑','沿岸漁業の拡張'][i],i===3?'farm':'fish',3,'毎年の食料生産＋'+(i===4?1:2)+'。今年から有効。1回限り。','grow');
+ if([0,1,3,4].includes(i))add(i,'grow',['水田の生産力向上','養殖いけすの増設','','水田の灌漑','沿岸漁業の拡張'][i],i===0||i===3?'farm':'fish',3,'毎年の食料生産＋'+(i===0||i===4?1:2)+'。今年から有効。1回限り。','grow');
  if([1,2].includes(i))add(i,'drill',i===1?'北海ガス田の拡張':'原油採掘設備の増設','oil',4,'毎年の燃料生産＋2、排出＋1。1回限り。','drill');
  add(i,'save','設備の保守','tools',0,'被災した施設を復旧。新設はしない。','save');
  deck['build'+i].load=1;deck['plus'+i].load=2;
@@ -91,10 +102,7 @@ nations.forEach((n,i)=>{
   if(d.type==='swap')d.desc+=' 発電＋1。';
   if(d.type==='power')d.desc+=' 発電＋2。'
  }
- for(const j of seats)if(j!==i){
-  add(i,'tax'+j,shortNames[j]+'に環境関税','deal',2,'自国の費用2。相手の資金を最大6減らす。1試合1回。','tax');
-  deck['tax'+j+i].target=j
- }
+
 });
 const offerTypes=['削減要請','削減契約'];
 function climateDeck(size=5){
@@ -124,10 +132,7 @@ function block(c,id){
   if(c.i===0&&c.mode==='old')return '転換後';
   if(c.i===2&&!c.built.includes('build2'))return '油田開発後'
  }
- if(d.type==='tax'){
-  if(c.taxed||!c.partners.includes(d.target))return '済';
-  if(c.turn<5)return '5年目から'
- }
+
  if(d.key==='plus'&&c.built.includes(id)||d.type==='swap'&&c.mode==='clean'||d.type==='deal'&&c.deal||d.type==='guard'&&c.guard)return '済';
  if(d.type==='biz'&&count(c,'biz')>=n.max[0]||d.type==='power'&&count(c,'power')>=n.max[1])return '上限';
  if(c.i===2&&d.key==='build'&&c.built.includes(id))return '済';
@@ -143,9 +148,10 @@ function goalStatus(c){
  return [gap>0?'資金あと '+gap:'資金達成 ✓',n.limit==null?'':(left<0?'排出 '+(-left)+' pt超過':'排出枠あと '+left+' pt'),c.i===4&&!c.guard?'防潮堤が必要':'',c.short?'生活物資不足':''].filter(Boolean).join('　')
 }
 function qualifies(c){let n=nations[c.i];return !c.short&&c.cash>=n.goal&&c.cumulative<=c.cap&&(c.i!==4||c.guard)}
+const baseIncome=[6,6,7,4,2];
 function yieldOf(c){
  const n=nations[c.i];
- let income=[6,6,7,4,2][c.i],em=n.process+(c.mode==='old'?n.smoke:0);
+ let income=baseIncome[c.i],em=n.process+(c.mode==='old'?n.smoke:0);
  for(const id of c.built){income+=deck[id].sales;em+=deck[id].em}
  if(c.local&&[0,2].includes(c.i)){em-=3;if(c.i===2)income++}
  return {income,em:Math.max(0,em+(c.drill?1:0)-(c.deal?2:0))}
@@ -164,12 +170,11 @@ function operate(c,d,joined){
  let msg=why?why+'で延期・保守に変更':'';
  c.cash-=d.fee;c.last=d.id;
  switch(d.type){
- case 'grow':c.grow=true;c.harvest+=c.i===4?1:2;msg='食料生産を拡大';break;
+ case 'grow':c.grow=true;c.harvest+=c.i===0||c.i===4?1:2;msg='食料生産を拡大';break;
  case 'drill':c.drill=true;c.extract+=2;msg='燃料生産を拡大';break;
  case 'power':case 'biz':c.built.push(d.id);msg=d.name+'を新設';break;
  case 'swap':c.mode='clean';msg='街を再エネに転換';break;
  case 'local':c.local=true;msg=d.name+'を導入';break;
- case 'tax':c.taxed=true;break;
  case 'guard':c.guard=true;c.hurt=null;msg='防災対策が完成';break;
  case 'save':if(c.hurt!=null&&!why)msg='即時復旧';c.hurt=null;break;
  case 'deal':if(joined){c.deal=true;msg='共同省エネ成立'}else{c.cash+=d.fee;msg='単独で不成立・全額返金'}break;
@@ -217,32 +222,30 @@ function enact(s,proposals,finals,offers=[],impact=null,secret=s.events,market=[
    rows[from].trade.push(shortNames[target]+'へ削減支援 −3');rows[target].trade.push(shortNames[from]+'から削減支援 ＋3')
   }else rows[from].trade.push(shortNames[target]+'との削減契約不成立')
  }
- for(const j of s.active){
-  const sources=s.active.filter(i=>deck[rows[i].id].target===j);
-  if(sources.length){
-   const tax=Math.min(6,countries[j].cash);countries[j].cash-=tax;
-   rows[j].trade.push(sources.map(i=>shortNames[i]).join('・')+'の環境関税 −'+tax);
-   for(const i of sources)rows[i].trade.push(shortNames[j]+'に関税（合計 −'+tax+'）')
-  }
- }
  if(!impact)impact=drawImpact(s,annual,secret);
  if(impact.limit!=null)s.limit=impact.limit;
  if(!Array.isArray(impact.hits)||impact.hits.length>13||typeof impact.collapse!=='boolean')throw Error('災害処理');
  for(const i of s.active){const c=countries[i];c.cumulative+=rows[i].em;c.turn=s.t+1}
  for(const {kind,target,big} of impact.hits){
   if(!s.active.includes(target)||!exposure[kind]?.includes(target)||typeof big!=='boolean')throw Error('災害対象');
-  const c=countries[target],r=rows[target],cost=(big?8:4)/(c.guard?2:1)/(target===4&&c.local&&kind!==1?2:1);
+  const c=countries[target],r=rows[target],cost=Math.max(1,Math.ceil((big?8:4)/(c.guard?2:1)/(target===4&&c.local&&kind!==1?2:1)/(c.reinforced?2:1)));
   c.cash=Math.max(0,c.cash-cost);r.damage+=cost;
   if(!c.guard)c.hurt=kind;
-  events.push({target,kind,big,cost,guard:c.guard,mangrove:target===4&&c.local&&kind!==1})
+  events.push({target,kind,big,cost,guard:c.guard,reinforced:c.reinforced,mangrove:target===4&&c.local&&kind!==1})
  }
  s.countries=countries;s.total+=annual+(impact.climate?.extra||0);
  s.ended=impact.collapse||s.t>=MAX_TURN;
  for(const i of s.active){
-  const c=countries[i],r=rows[i];r.delta=c.cash-r.before;r.unlock=choices(c).filter(id=>deck[id].fee>r.before&&deck[id].type!=='tax');
+  const c=countries[i],r=rows[i];r.delta=c.cash-r.before;r.unlock=choices(c).filter(id=>deck[id].fee>r.before);
 
  }
- s.logs.push({turn:s.t,rows,annual:annual+(impact.climate?.extra||0),toss:impact.toss,climate:impact.climate,total:s.total,events,proposal:proposals.map(m=>m.id)});
+ if(!s.ended){
+  const avg=s.active.reduce((sum,i)=>sum+countries[i].cumulative,0)/s.active.length;
+  const hit=events.filter(x=>countries[x.target].cumulative<=avg).sort((a,b)=>countries[a.target].cumulative-countries[b.target].cumulative||b.cost-a.cost)[0];
+  if(!s.dispute&&hit)s.dispute={rep:hit.target,year:s.t,kind:hit.kind,avg,at:countries[hit.target].cumulative};
+  if(s.dispute)s.dispute.open=true
+ }else s.dispute=null;
+ s.logs.push({turn:s.t,rows,annual:annual+(impact.climate?.extra||0),toss:impact.toss,climate:impact.climate,total:s.total,events,requests:offers.map(x=>({from:x.from,target:x.target,base:base[x.target],actual:rows[x.target].em})),proposal:proposals.map(m=>m.id)});
  if(s.ended){
   s.limit=impact.limit;s.winners=impact.collapse?[]:s.active.filter(i=>qualifies(countries[i]));
   s.outcome=impact.collapse?'危険ライン超過・コインは表。全員敗北':s.winners.length?s.winners.map(i=>shortNames[i]).join('・')+'の勝利！':'目標達成国なし'
@@ -286,6 +289,62 @@ function cpuRevision(c,ms,s,requests=[]){
 
  return 'save'+i}
  return d;
+}
+
+const COUNCIL=60,actions={adapt:'適応',cut:'緩和',aid:'損失と損害'};
+function contributors(s){
+ const rest=s.active.filter(i=>i!==s.dispute.rep);
+ const donors=rest.filter(i=>i===0||i===1);
+ return donors.length?donors:rest.sort((a,b)=>s.countries[b].cumulative-s.countries[a].cumulative||a-b).slice(0,1)
+}
+function validTerms(s,p){
+ if(!s.dispute?.open||!p||typeof p.kind!=='string'||!Object.hasOwn(actions,p.kind)||!Array.isArray(p.amounts)||p.amounts.length!==5)return false;
+ if(p.kind==='adapt'&&s.countries[s.dispute.rep].reinforced)return false;
+ const donors=contributors(s);
+ return seats.every(i=>Number.isSafeInteger(p.amounts[i])&&p.amounts[i]>=0&&p.amounts[i]<=(donors.includes(i)?s.countries[i][p.kind==='cut'?'cap':'cash']:0))&&p.amounts.some(x=>x>0)
+}
+function newSummit(s){
+ const old=s.dispute.previous;
+ return {rev:0,plan:validTerms(s,old)?old:null,votes:[]}
+}
+function negotiate(s,a,i,m){
+ if(!s.dispute?.open||!s.active.includes(i)||a.rev!==m.rev)return false;
+ if(m.type==='terms'&&i===s.dispute.rep&&validTerms(s,m.plan)){
+  a.plan={kind:m.plan.kind,amounts:m.plan.amounts.slice()};a.rev++;a.votes=[]
+ }else if(m.type==='vote'&&validTerms(s,a.plan)&&typeof m.yes==='boolean'){
+  a.votes=a.votes.filter(j=>j!==i);if(m.yes)a.votes.push(i)
+ }else return false;
+ return true
+}
+function unanimous(s,a){return validTerms(s,a.plan)&&s.active.every(i=>a.votes.includes(i))}
+function applyRuling(s,r){
+ if(!s.dispute?.open||!r)throw Error('協議の状態が一致しません');
+ const {rep,year}=s.dispute,plan=r.plan;
+ const log=s.logs.at(-1);
+ if(r.passed){
+  if(!validTerms(s,plan))throw Error('協議内容を確認してください');
+  const c=s.countries[rep];
+  for(const i of contributors(s)){
+   if(plan.kind==='cut')s.countries[i].cap-=plan.amounts[i];
+   else s.countries[i].cash-=plan.amounts[i];
+   if(plan.kind==='aid')c.cash+=plan.amounts[i]
+  }
+  if(plan.kind==='adapt'){
+   if(c.guard)c.reinforced=true;
+   c.guard=true;c.hurt=null;c.seawall=true
+  }
+  s.dispute=null
+ }else{
+  s.dispute.open=false;s.dispute.previous=plan;
+ }
+ log.ruling={...r,year,rep,last:s.t===MAX_TURN}
+}
+function planText(p){
+ if(!p)return '提案なし';
+ return actions[p.kind]+'　'+seats.filter(i=>p.amounts[i]).map(i=>shortNames[i]+(p.kind==='cut'?' 上限−':' 資金−')+p.amounts[i]).join('、')
+}
+function rulingText(r){
+ return shortNames[r.rep]+'の災害協議　'+(r.passed?'全員合意 ・ '+planText(r.plan)+(r.plan.kind==='aid'?' → 被災国に＋'+r.plan.amounts.reduce((a,b)=>a+b,0):r.plan.kind==='adapt'?' → 防潮堤を整備':''):r.last?'合意なし ・ 最終年のため終了':'合意なし ・ 次の年に持ち越し')
 }
 
 const intents={'':'指定なし',food:'食料を輸入',fuel:'燃料を輸入',cash:'資金を求める',cap:'排出枠を買う',sellFood:'食料を輸出',sellFuel:'燃料を輸出',sellCap:'排出枠を売る'};
@@ -386,12 +445,12 @@ function soloMarket(s,early){
 
 'use strict';
 // One PeerServer ID per table. Only completed moves are included in the public replay.
-const CHANNEL='carbon-atlas-map4-',ROOM_SAVE='carbon-atlas-map-table4';
+const CHANNEL='carbon-atlas-map5-',ROOM_SAVE='carbon-atlas-map-table5';
 const room={active:false,seat:null,view:null,pending:null,online:false,busy:false,peer:null,link:null,clients:new Map(),session:null,host:null,solo:null,seen:0,notice:'',loading:false};
 const coin=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
 const assignment=()=>room.view?.order||room.host?.order||seats;
 const countryName=i=>room.view?.started?shortNames[assignment()[i]]:'席 '+(i+1);
-const networkLocked=()=>room.busy||room.active&&(!room.online||!room.view?.started||!!room.pending||phase()!=='trade'&&!!room.view?.ready[room.seat]);
+const networkLocked=()=>room.busy||room.active&&(!!room.view?.gate||!room.online||!room.view?.started||!!room.pending||phase()!=='trade'&&!!room.view?.ready[room.seat]);
 function newCode(){const abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>abc[n%abc.length]).join('')}
 function persistRoom(){try{if(room.session)sessionStorage.setItem(ROOM_SAVE,JSON.stringify({session:room.session,host:room.host,pending:room.pending}));else sessionStorage.removeItem(ROOM_SAVE)}catch{}}
 function readRoom(){try{return JSON.parse(sessionStorage.getItem(ROOM_SAVE))}catch{return null}}
@@ -408,7 +467,7 @@ function shutdown(){
  const old=room.peer;room.peer=null;room.online=false;room.link=null;room.clients.clear();if(old)old.destroy();
 }
 function leave(){
- soloUntil=0;
+ soloUntil=0;room.undo=false;clearArmed();
  shutdown();room.session=null;room.host=null;room.view=null;room.pending=null;room.seat=null;room.active=false;room.busy=false;room.loading=false;room.seen=0;room.notice='';persistRoom();if(room.solo){state=room.solo;room.solo=null}pick=state.drafts?.[state.player]?.id||'';dlg.close();draw();
 }
 function askLeave(){modal('<h2>通信対戦を終了しますか？</h2><p>'+(room.host?'この卓を終了します。ほかの参加者もプレイを続けられなくなります。':'自分の席を退出します。退出後の未提出分は時間切れの扱いです。')+'</p><button id="confirmLeave" class="primary">終了してソロに戻る</button><button class="outline" id="backnet">通信対戦に戻る</button>');el('backnet').onclick=networkMenu;el('confirmLeave').onclick=()=>{if(room.host){for(const c of room.clients.values())send(c,{type:'end'})}else send(room.link,{type:'leave'});leave()}}
@@ -453,31 +512,38 @@ function attachGuest(conn){
  });
  const lost=()=>{if(room.clients.get(seat)===conn){room.clients.delete(seat);publish()}};conn.on('close',lost);conn.on('error',lost);
 }
-function publicView(){const h=room.host;return {editing:!!h.editing,order:h.order,drafts:h.drafts,chat:h.chat,people:h.people.map(Boolean),connected:h.people.map((v,i)=>!!v&&(i===0||!!room.clients.get(i)?.open)),until:h.until,sent:Date.now(),started:h.started,tape:h.tape,ready:h.people.map((v,i)=>!!v&&!!(h.drafts&&!h.editing?h.done?.[i]:h.hashes[i])),reveal:h.people.every((v,i)=>!v||!!h.hashes[i])}}
-function publish(){if(!room.host)return;if(room.host.started&&!room.host.until)room.host.until=Date.now()+PLAN*1000;persistRoom();const v=publicView();for(const [seat,c] of room.clients)send(c,{type:'view',seat,view:v});receive(v)}
+function publicView(){const h=room.host;return {gate:h.gate||null,summit:h.summit||null,editing:!!h.editing,order:h.order,drafts:h.drafts,chat:h.chat,people:h.people.map(Boolean),connected:h.people.map((v,i)=>!!v&&(i===0||!!room.clients.get(i)?.open)),until:h.until,sent:Date.now(),started:h.started,tape:h.tape,ready:h.people.map((v,i)=>!!v&&!!(h.drafts&&!h.editing?h.done?.[i]:h.hashes[i])),reveal:h.people.every((v,i)=>!v||!!h.hashes[i])}}
+function publish(){if(!room.host)return;if(room.host.started&&!room.host.until&&!room.host.gate)room.host.until=Date.now()+PLAN*1000;persistRoom();const v=publicView();for(const [seat,c] of room.clients)send(c,{type:'view',seat,view:v});receive(v)}
 function validMove(m,c){return m&&typeof m.id==="string"&&typeof (m.wish??"")==="string"&&Object.hasOwn(deck,m.id)&&available(c,m.id)&&Object.hasOwn(intents,m.wish??"")}
 
-function replay(v){if(!Array.isArray(v.tape)||v.tape.length>MAX_TURN)throw Error('tape');const s=fresh(v.started?v.order.filter((j,k)=>v.people[k]):seats);s.events=null;for(const row of v.tape)enact(s,row.proposal,row.final,row.offers,row.impact,null,row.market);return s}
+function replay(v){if(!Array.isArray(v.tape)||v.tape.length>MAX_TURN)throw Error('tape');const s=fresh(v.started?v.order.filter((j,k)=>v.people[k]):seats);s.events=null;for(const row of v.tape){enact(s,row.proposal,row.final,row.offers,row.impact,null,row.market);if(row.ruling)applyRuling(s,row.ruling)}return s}
 function receive(v){
  if(!v||!Array.isArray(v.people)||v.people.length!==5||!Array.isArray(v.ready)||!Array.isArray(v.connected))throw Error('view');
  if(!Array.isArray(v.order)||v.order.length!==5||!seats.every(i=>v.order.includes(i)))throw Error('order');
+ const finished=!!room.view?.summit&&!v.summit;
+ const entered=!!v.summit&&!room.view?.summit;
  const enteringReview=!!v.drafts&&(!room.view?.drafts||v.editing&&!room.view?.editing);
  const first=!room.view,oldStarted=!!room.view?.started,n=v.tape.length,advanced=n>room.seen;
  if(!first&&n<room.seen)return;
- if(first||advanced||!oldStarted&&v.started){state=replay(v);pick='';expanded=false;room.seen=n}
+ if(first||advanced||finished||!oldStarted&&v.started){state=replay(v);pick='';expanded=false;room.seen=n}
  if(v.drafts&&(!Array.isArray(v.drafts)||v.drafts.length!==5||!v.drafts.every((m,i)=>validMove(m,state.countries[i]))))throw Error('drafts');
  if(enteringReview)pick=v.drafts[v.order[room.seat]].id;
- if(!room.view||room.view.until!==v.until||first)room.until=Date.now()+(v.until-v.sent);room.view=v;room.online=true;room.notice='';room.loading=false;
+ if(!room.view||room.view.until!==v.until||first)room.until=v.until?Date.now()+(v.until-v.sent):0;room.view=v;room.online=true;room.notice='';room.loading=false;
+ if(room.undo&&(!v.ready[room.seat]||v.reveal||enteringReview||advanced)){if(!v.ready[room.seat])room.pending=null;room.undo=false}
  if(room.pending&&(room.pending.turn!==state.t||room.pending.phase!==phase()||state.ended||advanced&&room.pending.turn<=n))room.pending=null;
  // Only restore our own sealed card after checking the replayed turn and phase.
  if(room.pending&&validMove(room.pending.move,policyBudget(me())))pick=room.pending.move.id;
  persistRoom();draw();
- if(advanced&&v.started&&!v.drafts&&!room.pending){showResult()}else if(enteringReview){dlg.close();focusReview()}else if(v.started&&!oldStarted){wish="";dlg.close();if(state.t===1&&!v.drafts&&!room.pending)showBriefing()}else if(el('networkMenu')&&dlg.open){networkMenu()}
+ if(entered||finished){dlg.close();focusReview()}
+ else if(advanced&&v.started&&!v.drafts&&!room.pending){showResult()}
+ else if(enteringReview||v.started&&!oldStarted){wish="";dlg.close();focusReview()}
+ else if(el('networkMenu')&&dlg.open){networkMenu()}
+ if(v.started)syncTutorial();
  if(!room.host&&v.started&&!state.ended&&room.pending){const p=room.pending;if(v.reveal)send(room.link,{type:'reveal',phase:p.phase,turn:p.turn,move:p.move,salt:p.salt});else if(!v.ready[room.seat])send(room.link,{type:'commit',phase:p.phase,turn:p.turn,hash:p.hash})}
 }
 function moveOf(c,id){return {id,wish:el('wish')?.value||''}}
 function drafts(){return room.active?room.view?.drafts:state.drafts}
-function phase(){return !drafts()?'plan':(room.active?room.view?.editing:state.editing)?'review':'trade'}
+function phase(){return state.dispute?.open?'council':!drafts()?'plan':(room.active?room.view?.editing:state.editing)?'review':'trade'}
 function policyBudget(c){
  if(phase()!=='review')return c;
  return tradingBudget(state,c,agreed(room.active?room.view.chat:state.talk||[]))
@@ -486,7 +552,25 @@ function advanceTrade(){
  const h=room.host;
  if(!h?.drafts||h.editing)return;
  for(const t of h.chat)if(t.market&&t.status==='open')t.status='cancel';
- h.editing=true;h.done={};h.until=Date.now()+REVIEW*1000;publish()
+ h.editing=true;h.done={};phaseClock(h,'review');publish()
+}
+function phaseClock(h,stage){
+ h.gate=!h.tape.length&&stage!=='council'?{stage,read:[]}:null;
+ h.until=h.gate?0:Date.now()+1000*({plan:PLAN,trade:TRADE,review:REVIEW,council:COUNCIL}[stage])
+}
+function finishCouncil(passed){
+ const h=room.host;
+ if(!h.summit||!state.dispute?.open||passed&&!unanimous(state,h.summit))return;
+ h.tape.at(-1).ruling={passed,plan:h.summit.plan};
+ h.summit=null;phaseClock(h,'plan');publish()
+}
+function dispatch(m){
+ if(!room.online)return;
+ m.turn=state.t;if(room.host)return accept(room.seat,m);send(room.link,m)
+}
+function withdraw(){
+ if(!room.pending||room.view?.reveal||room.undo)return;
+ room.undo=true;dispatch({type:'undo',phase:phase(),hash:room.pending.hash})
 }
 async function digest(turn,i,m,salt,stage){const raw=new TextEncoder().encode(JSON.stringify([room.session.code,turn,stage,i,m.id,m.wish||"",salt]));return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('')}
 async function lockPolicy(){
@@ -496,6 +580,21 @@ async function lockPolicy(){
 }
 async function accept(i,m){
  const h=room.host;if(!h||!h.people[i]||!h.started||state.ended||m.turn!==state.t)return;
+ if(h.gate){
+  if(m.type!=='read'||m.stage!==h.gate.stage)return;
+  if(!h.gate.read.includes(i))h.gate.read.push(i);
+  if(h.people.every((v,j)=>!v||h.gate.read.includes(j))){
+   h.until=Date.now()+1000*({plan:PLAN,trade:TRADE,review:REVIEW}[h.gate.stage]);h.gate=null
+  }
+  publish();return
+ }
+ if(h.summit){
+  if(Date.now()>=h.until)return finishCouncil(false);
+  if(negotiate(state,h.summit,h.order[i],m)){
+   if(unanimous(state,h.summit))finishCouncil(true);else publish()
+  }
+  return
+ }
  if(phase()==='trade'){
   if(Date.now()>=h.until)return advanceTrade();
   const from=h.order[i];h.done??={};
@@ -511,12 +610,14 @@ async function accept(i,m){
   }else if(m.type==='request'&&[0,1].includes(m.kind)&&state.active.includes(m.target)&&m.target!==from&&!h.chat.some(x=>x.seat===i&&x.kind!=null&&x.target===m.target)){
    h.chat.push({seat:i,from,kind:m.kind,target:m.target});
    reopen(from);reopen(m.target);publish()
-  }else if(m.type==='talk'&&typeof m.text==='string'&&m.text.trim()&&h.chat.filter(x=>x.seat===i).length<16){
-   h.chat.push({seat:i,text:m.text.trim().slice(0,160)});publish()
   }
   return
  }
  if(m.phase!==phase())return;
+ if(m.type==='undo'){
+  if(!publicView().reveal&&!h.grace&&Date.now()<h.until&&h.hashes[i]===m.hash){delete h.hashes[i];delete h.moves[i]}
+  publish();return
+ }
  if(m.type==='commit'){
  if(!/^[a-f0-9]{64}$/.test(m.hash)||h.hashes[i])return;
  h.hashes[i]=m.hash;
@@ -539,16 +640,18 @@ function settle(){
  if(h.drafts){
  const offers=h.chat.filter(x=>x.kind!=null).map(({from,target,kind})=>({from,target,kind}));
  const market=h.chat.filter(x=>x.market&&x.status==='yes');
- const impact=enact(structuredClone(state),h.drafts,moves,offers,null,h.events,market);
+ const next=structuredClone(state),impact=enact(next,h.drafts,moves,offers,null,h.events,market);
+ h.summit=next.dispute?.open?newSummit(next):null;
  h.tape.push({proposal:h.drafts,final:moves,offers,impact,market});h.drafts=null;h.chat=[];h.editing=false;h.done={};
  }
  else {h.drafts=moves;h.done={};h.editing=false}
- h.moves={};h.hashes={};h.grace=0;h.until=Date.now()+1000*(h.drafts?TRADE:PLAN);publish();
+ h.moves={};h.hashes={};h.grace=0;phaseClock(h,h.summit?'council':h.drafts?'trade':'plan');publish();
 }
 // Only the host advances expired phases. Unrevealed commitments get a short grace period.
 function expireHost(now=Date.now()){
  const h=room.host;
  if(!h?.started||state.ended||!h.until||now<h.until)return;
+ if(h.summit)return finishCouncil(false);
  if(h.drafts&&!h.editing)return advanceTrade();
  if(!h.grace){
   h.grace=now+2600;
@@ -563,7 +666,7 @@ function expireHost(now=Date.now()){
  settle()
 }
 function renderRoomStatus(){const e=el('roomstatus');e.hidden=!room.active;if(!room.active)return;const v=room.view;
- e.textContent='通信対戦　'+room.session.code+'　·　'+(room.online?(v?.started?(state.ended?'終了':v.ready.filter(Boolean).length+' / '+v.people.filter(Boolean).length+'人が'+(phase()==='trade'?'交渉完了':'提出済み')):'参加者を受付中'):'接続待ち');}
+ e.textContent='通信対戦　'+room.session.code+'　·　'+(room.online?(v?.started?(state.ended?'終了':v.gate?'ガイド '+v.gate.read.length+' / '+v.people.filter(Boolean).length+'人が確認':v.summit?'災害協議中':v.ready.filter(Boolean).length+' / '+v.people.filter(Boolean).length+'人が'+(phase()==='trade'?'交渉完了':'提出済み')):'参加者を受付中'):'接続待ち');}
 function networkMenu(){
  const stored=readRoom();let body='<div id="networkMenu"><div class="eyebrow"><i></i> MULTIPLAYER</div><h2>通信対戦</h2>';
  if(!room.active){
@@ -584,7 +687,7 @@ function networkMenu(){
  if(el('restoreRoom'))el('restoreRoom').onclick=()=>enter(stored.session,stored);
  if(el('retryRoom'))el('retryRoom').onclick=()=>enter(room.session,{host:room.host,pending:room.pending});
  if(el('exitRoom'))el('exitRoom').onclick=askLeave;
- if(el('startRoom'))el('startRoom').onclick=()=>{if(room.host&&!room.host.started&&publicView().connected.filter(Boolean).length>=3){room.host.people=room.host.people.map((key,i)=>publicView().connected[i]?key:null);room.host.events=climateDeck(room.host.people.filter(Boolean).length);room.host.order=shuffle(seats);room.host.started=true;room.host.until=Date.now()+PLAN*1000;publish()}};
+ if(el('startRoom'))el('startRoom').onclick=()=>{if(room.host&&!room.host.started&&publicView().connected.filter(Boolean).length>=3){room.host.people=room.host.people.map((key,i)=>publicView().connected[i]?key:null);room.host.events=climateDeck(room.host.people.filter(Boolean).length);room.host.order=shuffle(seats);room.host.started=true;phaseClock(room.host,'plan');publish()}};
 
 }
 
@@ -617,11 +720,11 @@ function icon(id){return '<svg class="icon" aria-hidden="true" viewBox="0 0 54 5
 
 // Stylised silhouettes. These sites are interchangeable within each country.
 const worlds=[
- ['M418 18L448 25 475 47 511 38 496 56 519 68 493 76 472 70 454 96 424 82 409 91 419 104 397 98 391 80 412 64 406 50 421 53Z M380 102L395 111 409 105 412 129 394 151 386 154 391 173 379 199 350 201 344 221 335 212 332 197 323 203 314 224 305 216 287 223 275 241 255 227 256 211 235 207 223 216 197 212 181 226 171 218 144 237 131 223 148 209 178 193 218 185 243 190 258 174 266 182 278 157 293 151 289 172 301 173 321 159 347 149 370 129Z M151 245L184 219 202 226 225 221 208 247 186 244 164 262Z M83 236L96 220 110 226 124 217 137 234 121 252 129 263 111 285 94 271 99 254 88 261 78 248 91 250Z M63 204l6-10 4 11-6 12Z M320 129l-10 13 4-12Z M64 278l8 4-13 4Z',[[323,188],[403,134],[233,188],[134,230],[453,62],[269,237]]],
- ['M72 230L90 221 79 211 112 215 96 200 103 188 130 195 109 173 152 176 144 158 170 161 163 151 210 152 221 130 249 134 242 120 270 127 257 107 294 108 299 85 320 93 319 68 353 76 351 59 369 64 383 45 403 60 409 29 421 45 446 18 457 43 471 20 476 36 505 31 537 53 504 69 520 89 479 82 445 70 420 92 402 89 369 118 346 111 335 135 302 136 286 164 250 164 232 189 219 238 195 256 189 230 153 269 117 267 94 243 122 239Z M279 73l23 0-17 12Z M320 43l18 6-25 7Z M151 129l23 1-19 10Z',[[190,221],[127,182],[274,140],[367,100],[464,51],[96,252]]],
- ['M97 58L149 64 185 27 274 38 335 67 363 63 395 91 402 108 427 123 443 157 505 154 513 203 447 231 380 243 344 270 275 265 228 279 219 248 196 231 183 218 178 187 146 158 131 128 126 101Z',[[290,146],[201,103],[394,142],[237,213],[376,222],[290,68]]],
- ['M177 17L230 42 265 38 276 79 321 86 365 82 405 94 390 114 361 125 348 158 368 169 390 141 413 170 439 272 419 256 406 218 384 201 370 215 352 185 332 168 317 185 305 212 295 195 283 221 269 206 260 229 250 207 237 220 219 170 199 158 210 134 186 132 168 110 197 80 153 63 167 42Z M307 226l12-25 4 16Z M330 192l8-11-1 21Z',[[290,135],[365,101],[219,125],[213,54],[259,206],[402,201],[333,197]]],
- ['M133 149Q177 65 284 42L322 54 298 84Q189 109 176 162Z M341 40Q431 45 489 129L486 173 457 182 438 125 373 85 334 75Z M488 189Q453 249 369 266L303 253 317 223 365 227 431 202 458 175Z M109 167Q130 253 258 258L271 222 190 205 152 173Z M54 86l28-31 16 7-21 31Z M508 237l17 4 6 14-28-3Z',[[461,157],[395,73],[190,106],[190,223],[367,241],[276,70]]]
+ ['M418 18L448 25 475 47 511 38 496 56 519 68 493 76 472 70 454 96 424 82 409 91 419 104 397 98 391 80 412 64 406 50 421 53Z M380 102L395 111 409 105 412 129 394 151 386 154 391 173 379 199 350 201 344 221 335 212 332 197 323 203 314 224 305 216 287 223 275 241 255 227 256 211 235 207 223 216 197 212 181 226 171 218 144 237 131 223 148 209 178 193 218 185 243 190 258 174 266 182 278 157 293 151 289 172 301 173 321 159 347 149 370 129Z M151 245L184 219 202 226 225 221 208 247 186 244 164 262Z M83 236L96 220 110 226 124 217 137 234 121 252 129 263 111 285 94 271 99 254 88 261 78 248 91 250Z M63 204l6-10 4 11-6 12Z M320 129l-10 13 4-12Z M64 278l8 4-13 4Z',[[323,188],[403,134],[233,188],[134,230],[453,62],[269,237],[340,99],[190,139]]],
+ ['M72 230L90 221 79 211 112 215 96 200 103 188 130 195 109 173 152 176 144 158 170 161 163 151 210 152 221 130 249 134 242 120 270 127 257 107 294 108 299 85 320 93 319 68 353 76 351 59 369 64 383 45 403 60 409 29 421 45 446 18 457 43 471 20 476 36 505 31 537 53 504 69 520 89 479 82 445 70 420 92 402 89 369 118 346 111 335 135 302 136 286 164 250 164 232 189 219 238 195 256 189 230 153 269 117 267 94 243 122 239Z M279 73l23 0-17 12Z M320 43l18 6-25 7Z M151 129l23 1-19 10Z',[[190,221],[127,182],[274,140],[367,100],[464,51],[96,252],[240,78],[416,170]]],
+ ['M97 58L149 64 185 27 274 38 335 67 363 63 395 91 402 108 427 123 443 157 505 154 513 203 447 231 380 243 344 270 275 265 228 279 219 248 196 231 183 218 178 187 146 158 131 128 126 101Z',[[290,146],[201,103],[394,142],[237,213],[376,222],[290,68],[124,171],[480,84]]],
+ ['M177 17L230 42 265 38 276 79 321 86 365 82 405 94 390 114 361 125 348 158 368 169 390 141 413 170 439 272 419 256 406 218 384 201 370 215 352 185 332 168 317 185 305 212 295 195 283 221 269 206 260 229 250 207 237 220 219 170 199 158 210 134 186 132 168 110 197 80 153 63 167 42Z M307 226l12-25 4 16Z M330 192l8-11-1 21Z',[[290,135],[365,101],[219,125],[213,54],[259,206],[402,201],[333,197],[128,177],[480,117]]],
+ ['M133 149Q177 65 284 42L322 54 298 84Q189 109 176 162Z M341 40Q431 45 489 129L486 173 457 182 438 125 373 85 334 75Z M488 189Q453 249 369 266L303 253 317 223 365 227 431 202 458 175Z M109 167Q130 253 258 258L271 222 190 205 152 173Z M54 86l28-31 16 7-21 31Z M508 237l17 4 6 14-28-3Z',[[461,157],[395,73],[190,106],[190,223],[367,241],[276,70],[277,174],[491,241]]]
 ];
 function mapArt(c,mini=false,preview='',salt='a'){
  const i=c.i,n=nations[i],[coast,points]=worlds[i],uid='g'+salt+i,desert=i===2;
@@ -737,10 +840,10 @@ function privateCard(){
  el('inputs').innerHTML=`<div class="privateTitle">${icon(d.icon)}<b>${d.name}</b><small>自分だけに表示</small></div><p>${d.desc}</p>
  <div class="inout"><div>実施費 <b>${d.fee}</b></div><div>資金 <b>${c.cash} → ${after.cash}</b></div><div>食料 <b>${c.food} → ${after.food}</b></div><div>燃料 <b>${c.fuel} → ${after.fuel}</b></div><div>余剰電力 <b>${grid(c).free} → ${grid(after).free}</b></div><div>今年の排出 <b>${row.em} pt</b></div></div>
  ${row.short||row.id!==pick?'<p class="warn">'+(row.short?row.short+'不足で収入は1。':'')+row.msg+'</p>':d.type==='deal'?'<p>'+row.msg+'</p>':''}
- <small>合意済みの貿易と生活消費を反映。他国が仮案維持の場合。関税被害・災害・削減契約は含みません。</small>`;
+ <small>合意済みの貿易と生活消費を反映。他国が仮案維持の場合。災害・削減契約は含みません。</small>`;
 }
 
-const TOUR='atlas-map-guide-4';
+const TOUR='atlas-map-guide-5';
 let soloUntil=0,soloPhase='',tourPart=-1,autoBusy=false;
 const steps=[
  ['mission','勝つための条件','ここに自国の目標と残りの時間が出ます。世界の累計排出量は全員で共有します。5年目に危険ラインを公開し、超過した年は毎年50%で全員敗北です。'],
@@ -764,6 +867,7 @@ function tour(k=0){
  el('skip').onclick=stopTour;el('tourNext').onclick=()=>tour(k+1);el('tourNext').focus({preventScroll:true})
 }
 function begin(){
+ if(room.active&&room.view?.gate)return acknowledge();
  dlg.close();
  let seen=false;try{seen=!!localStorage.getItem(TOUR)}catch{}
  if(!seen)tour();else tick()
@@ -771,21 +875,29 @@ function begin(){
 function tick(){
  const phaseKey=state.t+'-'+phase();
  const play=(!room.active||room.view?.started)&&!state.ended;
+ if(room.active&&room.view?.gate){
+  const gate=room.view.gate,msg='ガイド確認 '+gate.read.length+' / '+room.view.people.filter(Boolean).length+'人';
+  el('clock').textContent=msg;
+  if(el('roomTimer'))el('roomTimer').textContent='時間停止中　'+msg;
+  return
+ }
  if(!play||tourPart>=0&&!room.active){el('clock').textContent='';return}
  if(!room.active){
   if(el('networkMenu')&&dlg.open)return;
   if(!soloUntil||soloPhase!==phaseKey){
    if(dlg.open){el('clock').textContent='';return}
-   soloUntil=Date.now()+1000*(phase()==='trade'?TRADE:drafts()?REVIEW:PLAN);soloPhase=phaseKey;
+   soloUntil=Date.now()+1000*(phase()==='council'?COUNCIL:phase()==='trade'?TRADE:drafts()?REVIEW:PLAN);soloPhase=phaseKey;
   }
  }
  const deadline=room.active?room.until:soloUntil;
  const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
  el('clock').classList.toggle('urgent',left<=10);
- el('clock').textContent=(phase()==='trade'?'交渉 ':drafts()?'変更 ':'選択 ')+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+ el('clock').textContent=(phase()==='council'?'協議 ':phase()==='trade'?'交渉 ':drafts()?'変更 ':'選択 ')+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
  if(el('roomTimer'))el('roomTimer').textContent=el('clock').textContent;
  if(left>0||autoBusy)return;
+ if(armed){submitArmed();return}
  if(room.active){if(room.host)expireHost();return}
+ if(phase()==='council')return endSoloCouncil(false);
  autoBusy=true;try{dlg.close();pick=drafts()?drafts()[myIndex()].id:'save'+myIndex();el('commit').onclick()}finally{autoBusy=false}
 }
 function guideHelp(){
@@ -797,22 +909,164 @@ function guideHelp(){
  <p>各国に削減要請を送れます。支援付きなら仮案より排出を減らした相手に資金3を支払います。準備完了後も交渉可能。新しい提案や要請で準備完了は解除されます。全員が完了するか時間切れで次へ進み、未成立の提案は失効します。</p>
  <h3>③ 政策変更 ・ 40秒</h3><p>届いた削減要請は赤で表示。取引後の見込みを確認し、政策を維持するか変更して確定します。時間切れは仮案を採用。共同省エネは同じ年に2か国以上の参加で毎年の排出−2です。</p>
  <h3>暮らしと生産</h3><p>貿易、政策、国内生産、生活消費の順に精算。毎年食料1、火力は燃料1が必要。資源不足時は収入が1に制限されます。実施できない建設などは保守に変更します。通常の年間収支に単発の取引や災害は含みません。</p>
- <p>ノルウェーとバングラデシュは食料を毎年4生産。両国がいない場合はツバルが担います。サウジは燃料を毎年1生産。食料増産はノルウェー・バングラデシュ・ツバル、燃料増産はノルウェー・サウジの固有政策です。貿易に出せるのは現在の備蓄分です。</p>
- <h3>関税と気候イベント</h3><p>5年目から環境関税を任意で各国1回使えます。費用2で相手の資金を最大6減らします。同時に集中しても合計6までです。</p>
- <p>毎年25%の確率で森林火災や永久凍土の融解が発生。世界の排出に参加国数＋0〜3 ptを上乗せしてから、災害と全員敗北を判定します。災害ごとに1か国が被災し復旧費は4または8。暴風雨や高潮に弱いツバルでは防災が特に重要です。防災で費用は半減。未対策なら翌年は保守か防災を選ばないと収入が最大2になり、ツバルでは排出も2増えます。</p>
+ <p>ノルウェーとバングラデシュは食料を毎年4生産。両国がいない場合はツバルが担います。サウジは燃料を毎年1生産。食料増産は日本・ノルウェー・バングラデシュ・ツバル、燃料増産はノルウェー・サウジの固有政策です。貿易に出せるのは現在の備蓄分です。</p>
+ <h3>低排出国の災害協議 ・ 60秒</h3>
+ <p>累計排出が参加国平均以下の国が被災したら翌年の最初に協議します。複数なら累計排出が最少の被災国が代表。代表だけが適応（防潮堤）、緩和（分担国の排出上限を削減）、損失と損害（直接送金）から1つ選び、分担額を入力します。分担国は被災国以外の日本・ノルウェー。該当国がいなければ代表を除く累計排出最多の国が代役です。</p>
+ <p>全員合意で実施。時間切れは翌年に持ち越します。持ち越し中に災害が起きても案件は増えません。最終年は次の協議がありません。</p>
+ <h3>気候イベント</h3>
+ <p>毎年25%の確率で森林火災や永久凍土の融解が発生。世界の排出に参加国数＋0〜3 ptを上乗せしてから、災害と全員敗北を判定します。災害ごとに1か国が被災し復旧費は4または8。豪雨や高潮に弱いツバルでは防災が特に重要です。防災で費用は半減。未対策なら翌年は保守か防災を選ばないと収入が最大2になり、ツバルでは排出も2増えます。</p>
  <h3>国別目標</h3>`+state.active.map(i=>'<div class="row"><b>'+flag(i)+'</b><span>'+objective(i,balances(state,talks())[i].cap)+'</span></div>').join('')+'<p>各国の経済、資源、災害、排出はゲーム用の仮定です。</p><button class="outline" id="againTour">盤面ガイドを見る</button>');
+ if(room.active)el('againTour').hidden=true;
  el('againTour').onclick=()=>{dlg.close();tour()}
 }
 
+function acknowledge(){
+ const gate=room.view?.gate;
+ if(!gate||gate.read.includes(room.seat))return;
+ dispatch({type:'read',stage:gate.stage})
+}
+function syncTutorial(){
+ const gate=room.active?room.view?.gate:null;
+ if(!gate){
+  if(el('introTag')){dlg.close();el('introTag').remove();focusReview()}
+  return
+ }
+ const done=gate.read.includes(room.seat);
+ if(done){
+  modal('<div id="introTag" class="eyebrow">ガイド確認完了</div><h2>他の国が読み終えるまでお待ちください</h2><p>全員が確認またはスキップすると、同時に時間が動き始めます。</p>','確認済み');
+  el('close').hidden=true;return
+ }
+ if(el('introTag')&&dlg.open&&el('introTag').dataset.stage===gate.stage)return;
+ if(gate.stage==='plan'){
+  showBriefing();
+  el('play').textContent='読み終えた';
+  el('close').textContent='スキップ';
+  el('dialogbody').insertAdjacentHTML('afterbegin','<div id="introTag" data-stage="plan"></div>');
+ }else phaseIntro(gate.stage)
+}
+function phaseIntro(stage){
+ const trade=stage==='trade';
+ modal('<div id="introTag" data-stage="'+stage+'" class="eyebrow">1年目のガイド　'+(trade?'02 / 03':'03 / 03')+'</div><h2>'+(trade?'交渉・貿易　80秒':'政策変更　40秒')+'</h2>'+
+ (trade?'<p>全員の仮案が公開されました。相手国の資源と年間収支を見て、口頭で相談しましょう。</p><div class="call"><b>① 取引する</b><br>「資源・資金・排出枠を取引する」で数量を指定。届いた取引にはこの時間内に合意するか断ります。<br><b>② 排出削減を要請する</b><br>各国の右にある「削減要請」を押します。相手は次の段階で政策を選び直せます。</div><p>交渉が終わったら準備完了。新しい提案が届くと解除されます。</p>':'<p>合意した取引を確認し、政策を維持するか変更します。</p><div class="call"><b>赤い通知は他国からの削減要請</b><br>「自国の最終案」を開き、今年の排出と資源の見込みを比べましょう。要請に応じるかは自由です。</div><p>決定後も全員の提出がそろう前なら取り消せます。時間切れになると仮案を実行します。</p>')+
+ '<button class="primary" id="phaseRead">読み終えた</button>','スキップ');
+ el('phaseRead').onclick=()=>el('close').click()
+}
+
+// The case itself is reconstructed from the year-end log. Only a unanimous
+// proposal can be written to that log as an executed decision.
+function soloCouncil(){
+ const a=state.summit=newSummit(state),rep=state.dispute.rep;
+ if(rep!==myIndex()&&!a.plan){
+  for(const kind of ['aid','cut']){
+   const amounts=seats.map(i=>contributors(state).includes(i)?Math.min(2,state.countries[i][kind==='cut'?'cap':'cash']):0);
+   if(validTerms(state,{kind,amounts})){a.plan={kind,amounts};break}
+  }
+ }
+ if(a.plan)a.votes=state.active.filter(i=>i!==myIndex());
+}
+function endSoloCouncil(passed){
+ applyRuling(state,{passed,plan:state.summit.plan});delete state.summit;
+ dlg.close();save();draw();focusReview()
+}
+function summitAction(m){
+ if(phase()!=='council')return;
+ if(room.active)return dispatch(m);
+ if(soloUntil&&Date.now()>=soloUntil&&soloPhase===state.t+'-council')return endSoloCouncil(false);
+ const a=state.summit;
+ if(!negotiate(state,a,myIndex(),m))return;
+ if(m.type==='terms')a.votes=state.active.filter(j=>j!==myIndex());
+ if(unanimous(state,a))return endSoloCouncil(true);
+ save();draw()
+}
+function showCouncil(){
+ const a=room.active?room.view.summit:state.summit,caseFile=state.dispute,{rep,year,kind,avg,at}=caseFile;
+ const i=myIndex(),c=state.countries[rep],mine=rep===i,donors=contributors(state),p=a.plan;
+ const descriptions={adapt:c.guard?'防潮堤を強化し、次の災害から復旧費をさらに半減。':'被災国に防潮堤を整備し、操業を復旧。今後の復旧費も半減。',cut:'分担国の排出上限を引き下げる。世界の累計排出は変わりません。',aid:'分担国から被災国へ、決めた額を直接支払う。'};
+ const slot=el('plan'),prev=slot.querySelector('#summitForm');
+ const keep=prev&&prev.dataset.rev===String(a.rev)?{kind:el('kind').value,values:donors.map(j=>el('amount'+j).value)}:null;
+ const last=state.logs.at(-1);
+ slot.innerHTML=title('ターン '+state.t+' 開始時　／　60秒','災害後の国際協議')+`
+ <div class="crisis"><strong>${flag(rep)}　${year}年目の${eventDeck[kind]}</strong>
+ <p>被災時の累計排出 ${at} pt（参加国平均 ${avg.toFixed(1)} pt）。${year<state.t-1?'前回の案件を引き続き協議します。':''}</p>
+ <b>提案者　${shortNames[rep]}　／　分担国　${donors.map(j=>shortNames[j]).join('・')}</b>${donors[0]>1?'<p>日本・ノルウェーが分担できないため、他国で累計排出が最多の国が担当します。</p>':''}</div>
+ <p>口頭で相談し、${mine?'あなたが':shortNames[rep]+'が'}分担を入力します。全員が合意すると発効。${state.t===MAX_TURN?'最終年のため持ち越しはありません。':'時間切れなら翌年へ持ち越します。'}</p>
+ ${mine?`<form id="summitForm" data-rev="${a.rev}">
+ <label>協議案<select id="kind">${Object.entries(actions).map(([k,name])=>'<option value="'+k+'" '+(k==='adapt'&&c.reinforced?'disabled':'')+'>'+name+'</option>').join('')}</select></label>
+ <p id="policyEffect"></p>
+ ${donors.map(j=>'<label>'+shortNames[j]+'の負担<input aria-label="'+shortNames[j]+'の負担" type="number" min="0" step="1" required id="amount'+j+'"><small id="max'+j+'"></small></label>').join('')}
+ <div id="councilTotal"></div><button id="submitTerms" class="outline">${p?'修正して再提案':'全員に提案する'}</button>
+ </form>`:'<div class="options">'+Object.entries(actions).map(([k,name])=>'<p><b>'+name+'</b>　'+descriptions[k]+'</p>').join('')+'</div>'}
+ <div class="voteBox"><strong>${p?planText(p):'代表国の提案待ち'}</strong>
+ ${p?'<p>'+descriptions[p.kind]+'</p>':''}
+ <div class="voters">${state.active.map(j=>'<span class="'+(a.votes.includes(j)?'yes':'')+'">'+shortNames[j]+(a.votes.includes(j)?' ✓':' …')+'</span>').join('')}</div>
+ <small>提案を変更すると、全員の合意を取り直します。${room.active?'':'ソロでは他国は自動で合意します。'}</small></div>
+ <details><summary>前の年の結果 ・ 世界累計 ${last.total} pt</summary>${report(last)}</details>`;
+ if(mine){
+  const form=el('summitForm'),type=el('kind');
+  type.value=keep?.kind||p?.kind||(c.reinforced?'aid':'adapt');
+  donors.forEach((j,k)=>el('amount'+j).value=keep?.values[k]??p?.amounts[j]??0);
+  const update=()=>{
+   const kind=type.value,amounts=seats.map(()=>0);
+   el('policyEffect').textContent=descriptions[kind];
+   donors.forEach(j=>{
+    const input=el('amount'+j),cc=state.countries[j];
+    input.max=kind==='cut'?cc.cap:cc.cash;amounts[j]=Number(input.value);
+    el('max'+j).textContent=(kind==='cut'?'上限 ':'資金 ')+input.max+' → '+(Number(input.max)-amounts[j])
+   });
+   const plan={kind,amounts},valid=validTerms(state,plan);
+   el('councilTotal').textContent=valid?'合計 '+amounts.reduce((a,b)=>a+b,0)+(kind==='cut'?' pt 削減':' を負担'):'合計1以上、各国の範囲内で指定してください';
+   el('submitTerms').disabled=!valid||!form.checkValidity();
+   return plan
+  };
+  form.oninput=update;form.onchange=update;update();
+  form.onsubmit=e=>{e.preventDefault();const plan=update();if(!el('submitTerms').disabled)summitAction({type:'terms',plan,rev:a.rev})}
+ }
+ const voted=a.votes.includes(i);
+ el('selection').textContent='合意 '+a.votes.length+' / '+state.active.length+'か国';
+ el('commit').disabled=!p||networkLocked();
+ el('commit').textContent=voted?'合意を取り消す':'この案に合意する'
+}
+function vote(){
+ const a=room.active?room.view.summit:state.summit;
+ summitAction({type:'vote',yes:!a.votes.includes(myIndex()),rev:a.rev})
+}
+function accounting(c){
+ const i=c.i,n=nations[i],rows=[];
+ const add=(label,cash=0,fuel=0,food=0,power=0,em=0)=>rows.push({label,values:[cash,fuel,food,power,em]});
+ const clean=c.mode==='clean',basicFood=c.harvest-(c.grow?(i===0||i===4?1:2):0),basicFuel=c.extract-(c.drill?2:0);
+ add('街の暮らし',0,0,-1,-1);
+ add(['製造業','漁業','油田','農園','港'][i]+'（初期）',baseIncome[i],basicFuel,basicFood,-1,n.process);
+ add(clean?n.plant:['石炭火力','ガス火力','ガス火力','ガス火力','軽油発電'][i],0,clean?0:-1,0,clean?4:3,clean?0:n.smoke);
+ for(const id of c.built){const d=deck[id];add(d.name,d.sales,0,0,d.type==='power'?2:-d.load,d.em)}
+ if(c.grow)add(deck['grow'+i].name,0,0,c.harvest-basicFood);
+ if(c.drill)add(deck['drill'+i].name,0,2,0,0,1);
+ const reduce=(label,cut,money=0)=>add(label,money,0,0,0,-Math.min(cut,rows.reduce((s,r)=>s+r.values[4],0)));
+ if(c.local&&[0,2].includes(i))reduce(deck['local'+i].name,3,i===2?1:0);
+ if(c.deal)reduce('共同省エネ',2);
+ const total=keysOfRows(rows);
+ const effects=[];
+ if(c.guard)effects.push((c.seawall?'国際協議による防潮堤':deck['guard'+i].name)+'　復旧費を半減し翌年の操業停止を防止');
+ if(c.reinforced)effects.push('防潮堤の強化　復旧費をさらに半減');
+ if(c.local)effects.push(deck['local'+i].name+'　'+deck['local'+i].desc.replace('固有｜',''));
+ if(c.deal)effects.push('共同省エネ　毎年最大2 pt削減');
+ if(c.hurt!=null)effects.push(eventDeck[c.hurt]+'で被災。復旧しなければ次の操業収入は最大2');
+ const tr=r=>'<tr><th>'+r.label+'</th>'+r.values.map(v=>'<td>'+(v?fmt(v):'·')+'</td>').join('')+'</tr>';
+ return '<h3>施設別の年間収支</h3><p>＋ 生産・収入・排出　／　− 消費・削減</p><div class="scrollTable"><table class="flows"><thead><tr><th>施設・政策</th><th>資金</th><th>燃料</th><th>食料</th><th>電力</th><th>排出</th></tr></thead><tbody>'+rows.map(tr).join('')+'</tbody><tfoot>'+tr({label:'合計',values:total})+'</tfoot></table></div><small>通常操業時。単発の建設費・取引・災害を除き、排出の削減はゼロまで。電力の合計は余剰です。</small>'+(effects.length?'<h3>継続中の効果</h3>'+effects.map(x=>'<p>'+x+'</p>').join(''):'')
+}
+function keysOfRows(rows){return seats.map(k=>rows.reduce((s,r)=>s+r.values[k],0))}
+
 const el=id=>document.getElementById(id),dlg=el('dialog'),fmt=n=>(n>0?'＋':'')+n;
+let armed=null;
 let state,expanded=false,pick='',wish='';
 try{state=JSON.parse(localStorage.getItem(SAVE))}catch{}
 const first=!state;if(first)state=fresh();
 const myIndex=()=>room.active?(assignment()[room.seat]??0):state.player,me=()=>state.countries[myIndex()];
 function save(){if(!room.active)try{localStorage.setItem(SAVE,JSON.stringify(state))}catch{}}
 pick=state.drafts?.[myIndex()]?.id||'';
-function modal(content,label='閉じる'){el('dialogbody').innerHTML=content;el('close').textContent=label;if(room.active&&room.view?.started&&!state.ended)el('dialogbody').insertAdjacentHTML('afterbegin','<div id="roomTimer"></div>');if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
-function focusReview(){if(tourPart>=0)stopTour();window.scrollTo(0,0)}
+function modal(content,label='閉じる'){el('close').hidden=false;el('dialogbody').innerHTML=content;el('close').textContent=label;if(room.active&&room.view?.started&&!state.ended)el('dialogbody').insertAdjacentHTML('afterbegin','<div id="roomTimer"></div>');if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function focusReview(){clearArmed();if(tourPart>=0)stopTour();window.scrollTo(0,0);
+ if(!room.active&&state.t===1&&drafts())phaseIntro(phase())
+}
 function flag(i){return '<span class="flag">'+nations[i].flag+'</span> '+shortNames[i]}
 function status(c){return '資金 '+c.cash+' ／ 燃料 '+c.fuel+' ／ 食料 '+c.food}
 function needText(c,id){
@@ -836,13 +1090,14 @@ function damage(c){return '<b class="'+(c.hurt!=null?'warn':'')+'">'+alertText(c
 function briefingRows(){return state.active.map(i=>i===myIndex()?'':'<div class="row"><b>'+flag(i)+'</b><span>'+objective(i)+'</span></div>').join('')}
 function showBriefing(){
  const i=myIndex();modal(`<div class="hero opening">${mapArt(me(),false,'','b')}<strong>${flag(i)}</strong></div><div class="eyebrow">あなたの国 ・ ${shortNames[i]}</div><h2>${objective(i)}</h2>
- <p>${nations[i].hint}</p><div class="call"><b>施設数の見方</b>　産業施設 2 / 3 は「3か所まで建てられ、今は2か所」。発電所も初期施設を含む数です。電力量は⚡で表示します。<br>① 選択80秒 → ② 交渉・貿易80秒 → ③ 政策変更40秒<br>5年目に世界の危険ラインを公開。超過した年は毎年、50%の確率で全員敗北。生き残れば10年目に目標で判定します。</div>
+ <p>${nations[i].hint}</p><div class="call"><b>施設数の見方</b>　産業施設 2 / 3 は「3か所まで建てられ、今は2か所」。発電所も初期施設を含む数です。電力量は⚡で表示します。<br>① 選択80秒 → ② 交渉・貿易80秒 → ③ 政策変更40秒<br>政策を選び、必要なら貿易希望を添えて提出。地図を押すと施設の収支が分かります。<br>5年目に世界の危険ラインを公開。超過した年は毎年、50%の確率で全員敗北。生き残れば10年目に目標で判定します。</div>
  <h3>ほかの国の勝利条件</h3>${briefingRows()}<div class="buttons">${room.active?'':'<button id="learn">操作ガイド</button><button class="outline" id="briefMulti">友達と通信対戦</button>'}<button class="primary" id="play">${room.active?"盤面へ":"ソロで開始"}　→</button></div>`,'閉じる');
  if(el('briefMulti'))el('briefMulti').onclick=networkMenu;
  if(el('learn'))el('learn').onclick=()=>{dlg.close();tour()};
  el('play').onclick=begin
 }
 function resourceArt(k,v){
+ if(k==='em')return v?pile(v,true):pile(1,true).replace('<svg ','<svg style="opacity:.24" ');
  const designs={
  cash:'<ellipse rx="10" ry="4" fill="#c88520" stroke="#91521c"/><ellipse cy="-3" rx="10" ry="4" fill="#ffda73" stroke="#a66316"/><path d="M-6-4h11" stroke="#fff0ac" stroke-width="2"/>',
  fuel:'<rect x="-7" y="-12" width="14" height="15" rx="3" fill="#485763" stroke="#1d3438"/><ellipse cy="-12" rx="7" ry="2.4" fill="#9fadb1" stroke="#263b40"/><path d="M-7-6H7M-7 0H7" stroke="#ffb466" stroke-width="2"/>',
@@ -855,26 +1110,26 @@ function resourceArt(k,v){
 }
 function ledger(c){
  const p=grid(c),y=yieldOf(c);
- return '<div class="ledger">'+[['cash','資金',c.cash,y.income,'設備収入'],['fuel','燃料',c.fuel,c.extract-Number(c.mode==='old'),'生産 '+c.extract+' − 消費 '+Number(c.mode==='old')],['food','食料',c.food,c.harvest-1,'生産 '+c.harvest+' − 消費 1'],['power','電力',p.supply,p.free,'発電 '+p.supply+' − 使用 '+p.demand]].map(([k,label,v,d,sub])=>'<div class="asset '+k+'"><b>'+label+'</b><div>'+resourceArt(k,v)+'<strong>'+v+'</strong></div><span class="'+(d<0?'warn':'')+'">'+(k==='power'?'余剰 ':'毎年 ')+fmt(d)+'</span><small>'+sub+'</small></div>').join('')+'</div>'
+ return '<div class="ledger">'+[['cash','資金',c.cash,y.income,'設備収入'],['fuel','燃料',c.fuel,c.extract-Number(c.mode==='old'),'生産 '+c.extract+' − 消費 '+Number(c.mode==='old')],['food','食料',c.food,c.harvest-1,'生産 '+c.harvest+' − 消費 1'],['power','電力',p.supply,p.free,'発電 '+p.supply+' − 使用 '+p.demand],['em','累計排出',c.cumulative,y.em,'上限 '+c.cap+' pt']].map(([k,label,v,d,sub])=>'<div class="asset '+k+'"><b>'+label+'</b><div>'+resourceArt(k,v)+'<strong>'+v+'</strong></div><span class="'+(d<0?'warn':'')+'">'+(k==='power'?'余剰 ':'毎年 ')+fmt(d)+'</span><small>'+sub+'</small></div>').join('')+'</div>'
 }
 function details(i){
  const c=balances(state,talks())[i];
- modal(`<div class="hero">${mapArt(c,false,'','d')}<strong>${flag(i)}</strong></div><h2>${objective(i,c.cap)}</h2><div class="row">${badges(c)}${damage(c)}</div><p>初期施設を含む現在数 / 建設上限。発電所の数と電力量は別です。</p>${ledger(c)}${output(c)}<p>${c.deal?'共同省エネ導入済み。':''}累計排出 ${c.cumulative} / ${c.cap} pt</p><p>${nations[i].hint}</p>`)
+ modal(`<div class="hero">${mapArt(c,false,'','d')}<strong>${flag(i)}</strong></div><h2>${objective(i,c.cap)}</h2><div class="row">${badges(c)}${damage(c)}</div><p>初期施設を含む現在数 / 建設上限。発電所の数と電力量は別です。</p>${ledger(c)}${accounting(c)}<p>${c.deal?'共同省エネ導入済み。':''}累計排出 ${c.cumulative} / ${c.cap} pt</p><p>${nations[i].hint}</p>`)
 }
 function renderBoard(){
  const pool=balances(state,talks()),i=myIndex(),c=pool[i],review=!!drafts();
  const risk=state.t>=5&&state.limit!=null;
  el('mission').innerHTML=`<div class="strip"><div class="turn">TURN <b>${state.t}</b> / 10</div><div class="goal"><small>${shortNames[i]}の勝利条件</small><strong>${objective(i,c.cap)}</strong></div><div class="world"><small>世界の累計排出量</small><b>${state.total} pt</b></div><div id="clock" class="clock"></div></div>${risk?'<div class="risk '+(state.total>state.limit?'hot':'')+'">世界の累計 '+state.total+' pt　｜　'+state.limit+' ptを超えた年は毎年、表で全員敗北（50%）</div>':''}`;
- el('home').innerHTML=`<div class="paper board"><div class="boardhead"><h2>${flag(i)}</h2><span class="tag">あなた</span><div class="stats"><span><small>自国の累計排出 / 上限</small>${pile(c.cumulative,true)}<b>${c.cumulative} / ${c.cap}</b></span></div></div>
+ el('home').innerHTML=`<div class="paper board"><div class="boardhead"><h2>${flag(i)}</h2><span class="tag">あなた</span><button class="inspect" data-map="${i}">施設の内訳を見る ↗</button></div>
  ${ledger(c)}<div class="caption">${review?'合意した取引を反映済み。':''}毎年の増減は通常操業時。電力はその年に使える量です。</div>
  ${output(c)}<div class="capacity">${badges(c)}${damage(c)}</div>
- <button class="mapbtn inset" aria-label="自国の地図を拡大" data-map="${i}">${mapArt(c,false,!review&&pick?deck[pick]:null)}<span>地図を拡大 ↗</span></button></div>`;
+ <button class="mapbtn inset" aria-label="自国の地図と施設の内訳" data-map="${i}">${mapArt(c,false,!review&&pick?deck[pick]:null)}<span>施設と収支を見る ↗</span></button></div>`;
  el('rivals').innerHTML='<div class="sectiontitle"><h3>ほかの国の地図と資源</h3><small>押して施設と内訳を確認</small></div><div class="minis">'+pool.filter(o=>o.i!==i&&state.active.includes(o.i)).map(o=>`<button data-map="${o.i}" class="paper rival"><div><strong>${flag(o.i)}</strong><small>${room.active?'参加者':'CPU'}</small></div>${mapArt(o,true)}${ledger(o)}<div><b>排出 ${o.cumulative} / ${o.cap}</b><small>${o.hurt!=null?'被災':o.built.length+3+' 施設'}</small></div></button>`).join('')+'</div>';
  document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>details(+b.dataset.map))
 }
 const title=(step,text)=>'<div class="eyebrow">'+step+'</div><h2>'+text+'</h2>';
 function renderPlan(){
- const c=me(),ids=hands[c.i].filter(id=>block(c,id)!=='済'&&(state.t>=5||deck[id].type!=='tax'));
+ const c=me(),ids=hands[c.i].filter(id=>block(c,id)!=='済');
  if(c.hurt!=null)ids.sort((a,b)=>Number(["guard","save"].includes(deck[b].type))-Number(["guard","save"].includes(deck[a].type)));
  const active=ids.filter(id=>available(c,id)),locked=ids.filter(id=>!available(c,id));
  const shown=expanded?active.concat(locked):active.slice(0,5);
@@ -888,11 +1143,14 @@ function renderPlan(){
  let d=deck[id],reason=block(c,id);
  return `<button class="card ${pick===id?'chosen':''}" data-policy="${id}" aria-pressed="${pick===id}" ${reason||networkLocked()?'disabled':''}><span class="pic ${d.type}">${icon(d.icon)}</span><span><b>${d.name}</b><small>${d.desc}</small></span><strong class="price">${reason||'<i></i>'+d.fee}</strong></button>`
  }).join('')}</div>
- <button class="more" id="more">${expanded?'−　折りたたむ':'＋　全政策を見る'+(state.t>=5&&!c.taxed?'・環境関税も選択可':'')+'　（実施可能 '+active.length+' 枚）'}</button>
+ <button class="more" id="more">${expanded?'−　折りたたむ':'＋　全政策を見る'+'　（実施可能 '+active.length+' 枚）'}</button>
  ${!expanded&&locked.some(id=>block(c,id).startsWith('あと'))?'<div class="next">次の候補　'+locked.filter(id=>block(c,id).startsWith('あと')).sort((a,b)=>deck[a].fee-deck[b].fee).slice(0,2).map(id=>deck[id].name+'（'+block(c,id)+'）').join('　')+'</div>':''}`);
+ if(armed)el('plan').querySelectorAll('button,select').forEach(b=>b.disabled=true);
  if(el('wish')){
  el('wish').value=room.pending?.move?.wish??wish;el('wish').onchange=e=>{wish=e.target.value}
  }
+ const previous=state.logs.at(-1)?.ruling;
+ if(previous&&!state.ended)el('plan').insertAdjacentHTML('afterbegin','<div class="call">'+rulingText(previous)+'</div>');
  if(el('more'))el('more').onclick=()=>{expanded=!expanded;renderPlan()};
  el('plan').querySelectorAll('[data-policy]').forEach(b=>b.onclick=()=>{pick=b.dataset.policy;draw()})
 }
@@ -908,18 +1166,15 @@ function renderDiscussion(){
  el('summary').querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>askCut(+b.dataset.ask));
  el('editPolicy').hidden=!editing;
  const alt=el('alternative');alt.innerHTML=choices(policyBudget(c)).map(id=>'<option value="'+id+'">'+deck[id].name+(ms[c.i].id===id?'（仮案）':'')+'</option>').join('');
- if(!pick)pick=ms[c.i].id;alt.value=pick;alt.disabled=networkLocked();
- if(editing)privateCard();tradePanel();el('talkform').hidden=!room.active||editing;
- if(room.active){
- const box=el('messages');box.replaceChildren();
- for(const m of room.view.chat){if(m.market||m.kind!=null)continue;const item=document.createElement('div');item.textContent=countryName(m.seat)+'　'+m.text;box.append(item)}
- box.scrollTop=box.scrollHeight;
- }
+ if(!pick)pick=ms[c.i].id;alt.value=pick;alt.disabled=!!armed||networkLocked();
+ if(editing)privateCard();tradePanel();
 }
 function draw(){
  renderRoomStatus();renderBoard();
  const review=!!drafts(),c=me();el('history').hidden=review;el('new').hidden=room.active;el('plan').hidden=review;el('discussion').hidden=!review;
- el('trading').hidden=!review;if(review)renderDiscussion();else{el('message').value='';renderPlan()}
+ el('trading').hidden=!review;
+ if(phase()==='council'){showCouncil();return}
+ if(review)renderDiscussion();else{renderPlan()}
  if(phase()==='trade'){
  const ready=room.active&&room.view.ready[room.seat],incoming=pendingTo(c.i);
  el('selection').textContent=incoming?'届いた取引に回答してください':room.active?(ready?'新しい提案を受け取れます':'全員の準備完了で政策変更へ'):'未回答の取引は時間切れで取消';
@@ -927,6 +1182,11 @@ function draw(){
  el('commit').disabled=incoming||networkLocked();
  el('commit').textContent=room.active?(ready?'準備完了を解除':'交渉の準備完了'):'政策変更へ進む';
  return
+ }
+ if(armed||room.pending){
+  el('selection').textContent=(review?'最終案':'仮案')+'を提出　'+deck[pick||room.pending.move.id].name+(armed?'（3秒後に送信）':'');
+  el('commit').disabled=!!room.view?.reveal||!!room.undo;
+  el('commit').textContent='提出を取り消す';return
  }
  el('selection').textContent=state.ended?'':room.pending?(review?'最終案':'仮案')+'を提出済み　'+deck[pick||room.pending.move.id].name:review?'変更は1回だけ。確定後は戻せません。':pick?deck[pick].name:'全員が提出したら同時に公開';
  const delayed=review&&pick?delay(balances(state,talks())[c.i],deck[pick]):'';
@@ -939,11 +1199,27 @@ function draw(){
  el('commit').textContent=state.ended?'結果を見る':room.pending?'他国の提出待ち':review?(pick===drafts()[c.i].id?'仮案を維持して確定':'変更して最終確定'):'仮案を伏せる';
 }
 el('alternative').onchange=e=>{pick=e.target.value;draw()};
-el('talkform').onsubmit=e=>{e.preventDefault();const input=el('message');if(!room.online||!drafts()||!input.value.trim())return;
- const m={type:'talk',turn:state.t,text:input.value.trim().slice(0,160)};input.value='';if(room.host)accept(0,m);else send(room.link,m)
-};
+
+function clearArmed(){if(armed)clearTimeout(armed.timer);armed=null}
+function submitArmed(){
+ if(!armed)return;
+ const a=armed;clearArmed();
+ if(a.t===state.t&&a.stage===phase()&&a.session===room.session){
+  pick=a.id;doCommit()
+ }
+}
 el('commit').onclick=()=>{
  if(state.ended)return showResult();
+ if(phase()==='council')return vote();
+ if(armed){clearArmed();draw();return}
+ if(room.pending)return withdraw();
+ if(!autoBusy&&phase()!=='trade'&&pick&&!networkLocked()){
+  armed={id:pick,t:state.t,stage:phase(),session:room.session,timer:setTimeout(submitArmed,3000)};
+  draw();return
+ }
+ doCommit()
+};
+function doCommit(){
  if(phase()==='trade'){
   if(room.active)return propose({type:'done'});
   soloMarket(state,false);state.editing=true;save();draw();focusReview();return
@@ -955,7 +1231,7 @@ el('commit').onclick=()=>{
  state.drafts=state.countries.map(c=>({id:c.i===i?pick:cpu(c,state),wish:c.i===i?wish:botIntent(c)}));soloMarket(state,true);save();draw();focusReview()
  }else{
  const ms=state.drafts,offers=talks().filter(x=>x.kind!=null),market=talks().filter(x=>x.market&&x.status==='yes');const finals=state.countries.map(c=>({id:c.i===i?pick:cpuRevision(c,ms,state,offers)}));
- enact(state,ms,finals,offers,null,state.events,market);delete state.drafts;delete state.talk;delete state.editing;wish='';pick='';expanded=false;save();draw();showResult()
+ enact(state,ms,finals,offers,null,state.events,market);delete state.drafts;delete state.talk;delete state.editing;wish='';pick='';expanded=false;if(state.dispute?.open)soloCouncil();save();draw();if(state.dispute?.open)focusReview();else showResult()
  }
 };
 function graph(){
@@ -966,27 +1242,34 @@ function finalList(){return graph()+state.countries.filter(c=>state.active.inclu
 function report(log){
  const i=myIndex(),r=log.rows[i],news=[r.msg,r.short?r.short+'不足':'',r.loss?'操業縮小 −'+r.loss:'',...r.trade].filter(Boolean);
  return `<div class="call">世界の累計排出 <b>${log.total} pt</b>　今年 ＋${log.annual} pt<br>${shortNames[i]}の資金 <b>${fmt(r.delta)}</b>　${news.join(' ・ ')}</div>
+ ${log.ruling?'<div class="call">'+rulingText(log.ruling)+'</div>':''}
+ ${(log.requests||[]).filter(x=>x.from===i||x.target===i).map(x=>'<p>削減要請　'+shortNames[x.from]+' → '+shortNames[x.target]+'　'+x.base+' → '+x.actual+' pt（'+(x.actual<x.base?'削減達成':'削減なし')+'）</p>').join('')}
  ${log.climate?'<div class="storm"><b>'+log.climate.name+'　世界 ＋'+log.climate.extra+' pt</b><p>今年の合計に含みます。各国の排出枠は消費しません。</p></div>':''}
  ${log.turn===4?'<div class="call"><b>5年目から危険ラインを公開　'+state.limit+' pt</b><br>世界累計がこれを超えた年は、年末に毎回コイントス。表で全員敗北です。</div>':''}
  ${log.toss?'<div class="redAlert"><b>世界累計 '+log.total+' pt ＞ '+state.limit+' pt</b><br>年末のコイントス（表は50%）　'+(log.toss==='表'?'表 ・ 全員敗北':log.turn===10?'裏 ・ 最終判定へ':'裏 ・ 続行')+'</div>':''}
- ${log.events.map(x=>'<div class="storm"><b>'+flag(x.target)+'で'+eventDeck[x.kind]+'　'+(x.big?'表 ・ 大規模':'裏 ・ 小規模')+'</b><p>'+(x.guard?'防災で半減。':'')+(x.mangrove?'マングローブで半減。':'')+'復旧費 '+x.cost+'</p>'+(x.target===i&&!x.guard&&!state.ended?'翌年は保守か防災で操業停止を防げます。':'')+'</div>').join('')}
+ ${log.events.map(x=>'<div class="storm"><b>'+flag(x.target)+'で'+eventDeck[x.kind]+'　'+(x.big?'表 ・ 大規模':'裏 ・ 小規模')+'</b><p>'+(x.guard?'防災で半減。':'')+(x.reinforced?'防潮堤の強化で追加軽減。':'')+(x.mangrove?'マングローブで半減。':'')+'復旧費 '+x.cost+'</p>'+(x.target===i&&!x.guard&&!state.ended?'翌年は保守か防災で操業停止を防げます。':'')+'</div>').join('')}
 
  <div class="proposal results"><small>国</small><small>実施した政策</small><small>排出</small><small>資金</small></div>
  ${log.rows.map((row,k)=>!state.active.includes(k)?'':'<div class="proposal results '+(i===k?'mine':'')+'"><b>'+flag(k)+'</b><span>'+(log.proposal[k]!==row.id?'<small>'+deck[log.proposal[k]].name+' → </small>':'')+deck[row.id].name+'</span><b>'+row.em+'</b><b>'+fmt(row.delta)+'</b></div>').join('')}
  ${!state.ended&&r.unlock.length?'<p>新たに選べる政策　'+r.unlock.map(id=>deck[id].name).join('、')+'</p>':''}`
 }
 function showResult(){
+ clearArmed();
  if(tourPart>=0)stopTour();
  wish='';const log=state.logs.at(-1);
  modal(title('TURN '+log.turn+'　実施結果',state.ended?state.outcome:'実施した政策　'+deck[log.rows[myIndex()].id].name)+ (state.ended?finalList():'')+report(log)+(state.ended?' '+(room.active?'':'<button class="primary" id="again">別の国で遊ぶ</button>'):''),state.ended?'地図を見る':'次のターンへ　→');
  if(el('again'))el('again').onclick=restart;
 }
-function restart(){soloUntil=0;wish='';const prev=myIndex();state=fresh();state.player=shuffle(seats.filter(i=>i!==prev))[0];pick='';expanded=false;save();draw();showBriefing()}
+function restart(){clearArmed();soloUntil=0;wish='';const prev=myIndex();state=fresh();state.player=shuffle(seats.filter(i=>i!==prev))[0];pick='';expanded=false;save();draw();showBriefing()}
 el('new').onclick=()=>{if(room.active)return networkMenu();modal('<h2>新しい国で始めますか？</h2><p>今のソロ対戦は終了します。</p><button id="reset" class="primary">担当国を再抽選して開始</button>','戻る');el('reset').onclick=restart};
 el('history').onclick=()=>{if(drafts())return modal('<p>交渉中は履歴を見られません。</p>');modal('<h2>実施の記録</h2>'+(state.logs.length?[...state.logs].reverse().map(l=>'<details><summary>ターン '+l.turn+'　累計 '+l.total+' pt</summary>'+report(l)+'</details>').join(''):'<p>まだ実施した政策はありません。</p>'))};
 el('help').onclick=guideHelp;
-el('multi').onclick=networkMenu;el('close').onclick=()=>{const next=el('close').textContent.startsWith('次のターン');dlg.close();if(next)window.scrollTo(0,0);tick()};
-save();draw();if(readRoom())offerResume();else if(first||state.t===1&&!state.drafts)showBriefing();
+el('multi').onclick=networkMenu;el('close').onclick=()=>{if(room.active&&room.view?.gate&&el('introTag'))return acknowledge();const next=el('close').textContent.startsWith('次のターン');dlg.close();if(next)window.scrollTo(0,0);tick()};
+dlg.addEventListener('cancel',e=>{
+ if(room.active&&room.view?.gate){e.preventDefault();acknowledge()}
+})
+
+save();draw();if(readRoom())offerResume();else if(first||state.t===1&&!state.drafts)showBriefing();else if(state.t===1&&state.drafts)phaseIntro(phase());
 
 setInterval(tick,300);tick();
 </script></body></html>
