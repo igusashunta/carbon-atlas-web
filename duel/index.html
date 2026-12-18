@@ -714,13 +714,88 @@ window.cardArt=(id)=>{
 
 ;
 'use strict';
-const RELAY_ENABLED=false;
-const RELAY_URL='';
+const RELAY_ENABLED=true;
+const RELAY_URL='https://two-degrees-duel-9ck.fruitfulnewt.chatgpt.site';
 const roomPattern=/^[A-HJ-NP-Z2-9]{6}$/;
-
+const relayEndpoint=(location.hostname==='igusashunta.github.io'||location.protocol==='file:'?RELAY_URL:'')+'/api/room';
 function setRoomHash(code=''){
  try{history.replaceState(null,'',location.pathname+location.search+(code?'#room='+code:''))}catch{}
 }
+function newRelay(notify,n,split,invited){
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ function randomCode(){
+  let code;do{code=Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>chars[x%32]).join('')}while(code.startsWith('P'));
+  return code
+ }
+ let code=invited||randomCode(),key;
+ try{if(invited)key=sessionStorage.getItem('thermo2-'+code)}catch{}
+ if(!/^[0-9a-f]{32}$/.test(key))key=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+ const errors={format:'部屋コードを確認してください。',missing:'部屋が見つかりません。親が作成した最新のコードを確認してください。全員が1時間以上離れると部屋は終了します。',full:'満席です。親に参加人数を確認してください。',started:'すでに対戦中です。再入室には参加時のタブを使ってください。',seat:'参加時のタブで開き直してください。',host:'親だけが開始できます。',stale:'最新の対戦状況に更新しました。',waiting:'全員が接続してから開始してください。',invalid:'選べるカードをもう一度確認してください。'};
+ let stopped=false,busy=false,job={action:invited?'join':'create',n,split},rev=0,timer,failed=0,controller,prior,initial=true;
+ function schedule(ms){
+  if(stopped)return;
+  clearTimeout(timer);timer=setTimeout(sync,ms);
+ }
+ function trigger(){if(!busy&&!document.hidden)schedule(0)}
+ function stop(leave=false){
+  stopped=true;clearTimeout(timer);controller?.abort();
+  window.removeEventListener('online',trigger);
+  document.removeEventListener('visibilitychange',trigger);
+  if(leave&&prior?.phase==='lobby')fetch(relayEndpoint,{method:'POST',body:JSON.stringify({code,key,action:'leave'}),keepalive:true,credentials:'omit'}).catch(()=>{});
+ }
+ function fatal(message,network=false){stop();notify({type:'error',message,network,code:invited||(!initial?code:'')})}
+ async function sync(){
+  if(stopped||busy)return;
+  busy=true;
+  const request=job||{action:'poll',rev};
+  controller=new AbortController();
+  const abort=setTimeout(()=>controller.abort(),6500);
+  let delay=1500;
+  try{
+   const r=await fetch(relayEndpoint,{method:'POST',body:JSON.stringify({...request,code,key}),cache:'no-store',credentials:'omit',signal:controller.signal});
+   const v=await r.json();
+   if(stopped)return;
+   if(r.status>=500)throw Error();
+   if(!r.ok){
+    if(v.error==='collision'){code=randomCode();delay=0;return}
+    if(!initial&&['stale','invalid','host','waiting'].includes(v.error)){
+     job=null;rev=0;delay=0;notice(errors[v.error]);return
+    }
+    if(!errors[v.error])throw Error();
+    return fatal(errors[v.error]);
+   }
+   if(!Array.isArray(v.online)||(!v.unchanged&&(!Array.isArray(v.groups)||v.code!==code)))throw Error();
+   if(initial){
+    try{sessionStorage.setItem('thermo2-'+code,key)}catch{}
+    setRoomHash(code);initial=false;
+   }
+   const last=prior;
+   if(!v.unchanged&&v.rev>=rev){prior=v;rev=v.rev}
+   else if(v.unchanged)prior={...prior,online:v.online};
+   if(job===request)job=null;
+   const recovered=failed>0;failed=0;
+   if(!last||recovered||request.action!=='poll'||last.rev!==prior.rev||last.online.join()!==prior.online.join()){
+    notify({type:'relay',data:prior})
+   }
+   delay=prior.phase==='lobby'?1250:document.hidden?6500:1550;
+  }catch(err){
+   if(stopped)return;
+   failed++;
+   if(initial&&failed>=3)return fatal('中継サーバーに接続できませんでした。通信を再試行するか、別の接続方法を選んでください。',true);
+   notify({type:'progress',message:initial?'中継サーバーに再接続しています…（'+failed+' / 2）':'通信が途切れました。部屋 '+code+' に自動で再接続しています…',offline:true});
+   delay=Math.min(5000,failed*800)
+  }finally{
+   clearTimeout(abort);busy=false;
+   if(!stopped)schedule(job&&job!==request?0:delay)
+  }
+ }
+ window.addEventListener('online',trigger);
+ document.addEventListener('visibilitychange',trigger);
+ schedule(0);
+ return {stop,retry:trigger,send(d){if(stopped||job)return false;job=d;if(!busy)schedule(0);return true}}
+}
+
+;
 // Opt-in prototype relay. Each guest has an independent room key in their URL
 // fragment. Encrypt all game packets before publishing. No retained messages.
 ;((w)=>{
@@ -1070,7 +1145,7 @@ function config(){
   body+='<h3>プレイ人数</h3>'+row('count',[[2,'2人'],[3,'3人'],[4,'4人']]);
   if(c.count===3)body+='<h3>2人で分担する陣営</h3>'+row('split',[[0,'増やす派'],[2,'減らす派']]);
   if(c.mode==='net'&&!RELAY_ENABLED)body+=btn('trial','中継で部屋を作る（試験版）','primary wide')+'<p class="minor">直接接続できないときは、暗号化した対戦データをEMQXで中継できます。</p><details><summary>試験用中継の利用について</summary>'+bridgeHelp+'</details>';
-  body+='<div class="roster">'+group.map((g,i)=>'<div><b>P'+(i+1)+'</b>'+teamBadge(g[0])+'<span>'+(g.length>1?'人間 ＋ 地球システム':role(g[0]))+'</span></div>').join('')+'</div><p class="minor">'+(c.mode==='net'?(RELAY_ENABLED?'親がP1、参加順にP2以降。招待リンクか部屋コードで参加できます。中継サーバーに対戦状況を一時保存します。全員が1時間離れると入室できなくなります。':'親がP1です。親は対戦中にページを閉じないでください。直接接続で遊ぶ場合は、下のボタンで部屋コードを発行できます。'):'P1から順に手札を選び、確定したら次の人に端末を渡します。全員が確定すると一斉に公開します。')+'</p>';
+  body+='<div class="roster">'+group.map((g,i)=>'<div><b>P'+(i+1)+'</b>'+teamBadge(g[0])+'<span>'+(g.length>1?'人間 ＋ 地球システム':role(g[0]))+'</span></div>').join('')+'</div><p class="minor">'+(c.mode==='net'?(RELAY_ENABLED?'親がP1、参加順にP2以降。招待リンクか部屋コードで参加できます。専用中継サーバーに対戦を一時保存します。同じタブで再読み込みすると復帰できます。全員が1時間離れると部屋は終了します。':'親がP1です。親は対戦中にページを閉じないでください。直接接続で遊ぶ場合は、下のボタンで部屋コードを発行できます。'):'P1から順に手札を選び、確定したら次の人に端末を渡します。全員が確定すると一斉に公開します。')+'</p>';
  }
  pop('対戦設定',body+btn('start',c.mode==='net'?(RELAY_ENABLED?'部屋を作る':'部屋を作る（直接接続）'):'新しく始める',c.mode==='net'&&!RELAY_ENABLED?'plain wide':'primary wide')+(c.mode==='net'&&RELAY_ENABLED?'<details><summary>別の接続方法</summary><p class="minor">直接接続では親がページを開いたままにしてください。Pで始まる部屋ができます。</p>'+btn('direct','直接接続で部屋を作る','plain wide')+'</details>':'')+((phase!=='choose'||s.log.length||Object.keys(picks).length||mode==='net')?'<p class="minor">新しく始めると今の対戦を終了します。</p>':''))
 }
@@ -1175,8 +1250,9 @@ function netEvent(e){
   resetUI(false);mode='local';groups=seats(2);active=0;render(true);
   let other=(!usedRelay&&!RELAY_ENABLED&&!lastLaunch.bridge)?btn('trialAsk','中継に切り替える（試験版）','plain wide'):'';
   if(usedRelay&&e.network&&location.hostname==='igusashunta.github.io')other='<p><a target="_blank" rel="noopener" href="'+RELAY_URL+'/'+(previousJoin?'#room='+previousJoin:'')+'">中継サイトを直接開く</a></p>';
-  if(usedRelay)other+=btn('direct',previousJoin?'直接接続でこの部屋を探す':'直接接続で部屋を作る','plain wide',previousJoin);
-  else if(RELAY_ENABLED)other+=btn('start','中継で新しい部屋を作る','plain wide');
+  if(usedRelay&&e.network)other+=btn('trialAsk','別の中継で新しい部屋を作る（試験版）','plain wide');
+  if(usedRelay&&(!previousJoin||e.network||e.message.startsWith('部屋が見つかりません')))other+=btn('direct',previousJoin?'直接接続でこの部屋を探す':'直接接続で部屋を作る','plain wide',previousJoin);
+  else if(RELAY_ENABLED&&!usedRelay)other+=btn('start','中継で新しい部屋を作る','plain wide');
   pop('通信対戦','<p>'+e.message+'</p>'+btn('retry',previousJoin?'部屋 '+previousJoin+' に再接続':'もう一度試す','primary wide')+other+btn('config','設定に戻る','plain wide'));return
  }
  if(e.type==='lobby'){
@@ -1253,6 +1329,12 @@ if(/^[0-9a-f]{32}$/.test(pairId)&&!invitationCode){
  pop('通信対戦への招待','<p>友人が作った部屋に参加します。</p>'+bridgeHelp+btn('trialJoin','招待された席に参加','primary wide'))
 }
 
-if(location.hash==='#online'){conf.mode='net';config()}
+function onInvite(){
+ if(location.hash==='#online'){conf.mode='net';config();return}
+ const code=new URLSearchParams(location.hash.slice(1)).get('room')?.toUpperCase();
+ if(code&&roomPattern.test(code)&&code!==lobby?.code){previousJoin=code;conf.mode='net';config()}
+}
+if(location.hash==='#online')onInvite();
+window.addEventListener('hashchange',onInvite);
 
 </script></body></html>
